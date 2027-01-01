@@ -22,19 +22,12 @@ const staggerContainer = {
 
 export default function Home() {
   return (
-    <div className="bg-white">
+    <div className="bg-background">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden bg-slate-900">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          {/* server room abstract tech */}
-          <img 
-            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop" 
-            alt="Technology Background" 
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900/50" />
-        </div>
+      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden bg-background">
+        {/* Background Grid Pattern */}
+        <div className="absolute inset-0 bg-grid opacity-30"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background/50"></div>
 
         <div className="container-padding relative z-10 w-full">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -42,30 +35,30 @@ export default function Home() {
               initial="hidden"
               animate="visible"
               variants={staggerContainer}
-              className="max-w-2xl"
+              className="max-w-3xl"
             >
-              <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-blue-200 border border-primary/30 text-sm font-medium mb-6">
+              <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-primary/10 text-primary border border-primary/30 text-sm font-mono mb-6">
                 <Shield className="w-4 h-4" />
-                Veteran-Owned Managed Service Provider
+                VETERAN-OWNED MSP
               </motion.div>
               
-              <motion.h1 variants={fadeIn} className="text-4xl md:text-6xl font-bold text-white leading-tight mb-6 font-display">
-                Your Trusted <span className="text-blue-400">IT Partner</span> for Enterprise Growth
+              <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl lg:text-8xl font-bold text-foreground leading-none mb-6 font-display tracking-tight">
+                Your Trusted <span className="text-primary">IT Partner</span> for Enterprise Growth
               </motion.h1>
               
-              <motion.p variants={fadeIn} className="text-xl text-slate-300 mb-8 leading-relaxed">
-                Empower your business with reliable IT solutions. We bring military precision to managed services, cybersecurity, and connectivity for SMBs and government agencies.
+              <motion.p variants={fadeIn} className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-xl">
+                Empower your business with reliable IT solutions. Military precision meets managed services, cybersecurity, and enterprise connectivity.
               </motion.p>
               
               <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
                 <Link href="/services">
-                  <Button size="lg" className="text-lg h-14 px-8 shadow-xl shadow-primary/20 hover:scale-105 transition-transform">
+                  <Button className="bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground text-lg h-14 px-8 font-bold shadow-xl shadow-[#0047AB]/20 hover:scale-105 transition-all">
                     Explore Services
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
                 <Link href="/contact">
-                  <Button variant="outline" size="lg" className="text-lg h-14 px-8 bg-transparent text-white border-white/20 hover:bg-white/10 hover:text-white">
+                  <Button variant="outline" className="text-lg h-14 px-8 bg-transparent text-foreground border-2 border-border hover:bg-secondary hover:text-primary hover:border-primary">
                     Contact Us
                   </Button>
                 </Link>
@@ -78,23 +71,21 @@ export default function Home() {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="hidden lg:block relative"
             >
-               {/* Decorative elements or a floating dashboard image could go here */}
-               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-                 {/* dashboard analytics screen */}
+               <div className="relative rounded-sm overflow-hidden shadow-2xl border border-border glow-accent">
                  <img 
                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
                    alt="IT Analytics Dashboard"
                    className="w-full h-auto object-cover"
                  />
-                 <div className="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+                 <div className="absolute inset-0 bg-primary/5 mix-blend-overlay"></div>
                </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="bg-primary text-white py-12">
+      {/* Stats Section - Terminal Style */}
+      <section className="bg-secondary py-12 border-y border-border">
         <div className="container-padding">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
@@ -111,9 +102,9 @@ export default function Home() {
                 transition={{ delay: idx * 0.1 }}
                 className="text-center"
               >
-                <stat.icon className="w-8 h-8 mx-auto mb-3 text-blue-200" />
-                <div className="text-4xl font-bold font-display mb-1">{stat.value}</div>
-                <div className="text-blue-100 font-medium">{stat.label}</div>
+                <stat.icon className="w-8 h-8 mx-auto mb-3 text-primary" />
+                <div className="text-4xl font-mono font-bold font-display mb-1 text-foreground">{stat.value}</div>
+                <div className="text-sm text-muted-foreground font-mono uppercase tracking-wider">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -121,20 +112,21 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section className="section-padding bg-slate-50">
+      <section className="py-24 bg-background">
         <div className="container-padding">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              className="relative"
             >
-              {/* professional team meeting */}
               <img 
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2070&auto=format&fit=crop"
                 alt="Blue Mogul Team"
-                className="rounded-2xl shadow-xl"
+                className="rounded-sm shadow-2xl border border-border"
               />
+              <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-primary rounded-sm"></div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -146,14 +138,14 @@ export default function Home() {
                 alignment="left"
                 className="mb-8"
               />
-              <p className="text-lg text-slate-600 mb-6 leading-relaxed">
+              <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
                 Blue Mogul brings military precision and reliability to your business technology. As a veteran-owned managed service provider, we understand the importance of mission-critical systems and reliable support.
               </p>
-              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
                 We specialize in delivering comprehensive IT solutions tailored to the unique needs of small and medium businesses, schools, and government agencies across Texas, Louisiana, and North Carolina.
               </p>
               <Link href="/about">
-                <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
+                <Button className="bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-black font-semibold">
                   Learn More About Us
                 </Button>
               </Link>
@@ -163,7 +155,7 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="section-padding">
+      <section className="py-24 bg-secondary">
         <div className="container-padding">
           <SectionHeading 
             title="Comprehensive IT Solutions" 
@@ -200,13 +192,13 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
               >
-                <Card className="h-full hover:shadow-xl hover:border-primary/50 transition-all duration-300 group">
+                <Card className="h-full bg-background border-border hover:border-primary transition-all duration-300 group">
                   <CardContent className="p-6">
-                    <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <div className="w-12 h-12 rounded-sm bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-black transition-colors">
                       <service.icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
-                    <p className="text-slate-600 leading-relaxed mb-4">{service.desc}</p>
+                    <h3 className="text-xl font-bold text-foreground mb-3">{service.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed mb-4">{service.desc}</p>
                     <Link href="/services" className="inline-flex items-center text-primary font-semibold hover:underline">
                       Learn more <ArrowRight className="ml-1 w-4 h-4" />
                     </Link>
@@ -219,7 +211,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="section-padding bg-slate-50">
+      <section className="py-24 bg-background">
         <div className="container-padding">
           <SectionHeading 
             title="What Our Clients Say" 
@@ -250,17 +242,17 @@ export default function Home() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100"
+                className="bg-secondary p-8 border border-border hover:border-primary transition-colors"
               >
                 <div className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, i) => (
-                    <CheckCircle2 key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
+                    <CheckCircle2 key={i} className="w-5 h-5 text-primary fill-[#0047AB]" />
                   ))}
                 </div>
-                <p className="text-slate-700 mb-6 italic">"{testimonial.quote}"</p>
+                <p className="text-foreground mb-6">"{testimonial.quote}"</p>
                 <div>
-                  <div className="font-bold text-slate-900">{testimonial.author}</div>
-                  <div className="text-sm text-slate-500">{testimonial.role}</div>
+                  <div className="font-bold text-foreground">{testimonial.author}</div>
+                  <div className="text-sm text-muted-foreground">{testimonial.role}</div>
                 </div>
               </motion.div>
             ))}
@@ -270,16 +262,21 @@ export default function Home() {
 
       {/* CTA Section */}
       <section className="py-24 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px)`,
+            backgroundSize: '30px 30px'
+          }}></div>
+        </div>
         <div className="container-padding relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold font-display text-white mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold font-display text-primary-foreground mb-6">
             Ready to Transform Your IT Operations?
           </h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-primary-foreground/70 mb-10 max-w-2xl mx-auto">
             Schedule a consultation with our team to discuss how Blue Mogul can help optimize your technology infrastructure.
           </p>
           <a href="https://docs.bluemogul.us/apps/calendar/appointment/Hb9HwMeRzEgj" target="_blank" rel="noopener noreferrer">
-            <Button size="lg" className="h-14 px-8 bg-white text-primary hover:bg-blue-50 font-bold text-lg shadow-xl">
+            <Button className="h-14 px-8 bg-background text-primary hover:bg-secondary font-bold text-lg shadow-xl">
               Schedule Consultation
             </Button>
           </a>
