@@ -26,7 +26,7 @@ const details = [
   { label: "Phone", value: "346.309.5514", href: "tel:+13463095514", note: "Mon–Fri, 8am–6pm CT" },
   { label: "Email", value: "contact@bluemogul.biz", href: "mailto:contact@bluemogul.biz", note: "Answered within 4 business hours" },
   { label: "Office", value: "801 Travis St, Houston, TX 77002", href: null, note: "Serving TX, LA and NC" },
-  { label: "Private cloud demo", value: "nextcloud.bluemogul.biz", href: "https://nextcloud.bluemogul.biz/", note: "Try the environment live" },
+  { label: "Private cloud demo", value: "nextcloud.bluemogul.us", href: "https://nextcloud.bluemogul.us/", note: "Try the environment live" },
 ];
 
 export default function Contact() {

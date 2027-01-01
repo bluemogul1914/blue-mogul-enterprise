@@ -1,6 +1,4 @@
 import { Link, useParams } from "wouter";
-import { motion } from "framer-motion";
-import { Calendar, User, ArrowLeft, BookOpen } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import DOMPurify from "dompurify";
 import type { BlogPost as BlogPostType } from "@shared/schema";
@@ -23,106 +21,102 @@ export default function BlogPost() {
 
   if (isLoading) {
     return (
-      <div className="bg-white min-h-screen">
-        <section className="bg-primary pt-32 pb-16">
-          <div className="container-padding text-center">
-            <div className="h-10 bg-white/20 rounded w-2/3 mx-auto mb-4 animate-pulse" />
-            <div className="h-6 bg-white/10 rounded w-1/3 mx-auto animate-pulse" />
-          </div>
-        </section>
-        <section className="py-16">
-          <div className="container-padding max-w-3xl mx-auto">
-            <div className="space-y-4 animate-pulse">
-              <div className="h-4 bg-slate-200 rounded w-full" />
-              <div className="h-4 bg-slate-200 rounded w-full" />
-              <div className="h-4 bg-slate-200 rounded w-3/4" />
+      <div className="bg-background">
+        <div className="container-padding pt-[68px]">
+          <div
+            className="mx-auto max-w-[68ch] py-16 lg:py-20"
+            aria-busy="true"
+            aria-live="polite"
+          >
+            <div className="animate-pulse motion-reduce:animate-none">
+              <div className="h-8 w-3/4 rounded-sm bg-muted" />
+              <div className="mt-4 h-4 w-1/3 rounded-sm bg-muted" />
+              <div className="mt-10 border-t border-border pt-8">
+                <div className="h-4 w-full rounded-sm bg-muted" />
+                <div className="mt-3 h-4 w-full rounded-sm bg-muted" />
+                <div className="mt-3 h-4 w-4/5 rounded-sm bg-muted" />
+              </div>
             </div>
           </div>
-        </section>
+        </div>
       </div>
     );
   }
 
   if (!post) {
     return (
-      <div className="bg-white min-h-screen">
-        <section className="bg-primary pt-32 pb-16">
-          <div className="container-padding text-center text-white">
-            <h1 className="text-4xl font-bold font-display mb-4 text-white">Post Not Found</h1>
+      <div className="bg-background">
+        <div className="container-padding pt-[68px]">
+          <div className="mx-auto max-w-[68ch] py-16 lg:py-20">
+            <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
+              Post not found
+            </h1>
+            <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-muted-foreground">
+              The blog post you're looking for doesn't exist.
+            </p>
+            <Link
+              href="/blog"
+              className="mt-8 inline-block text-[15px] font-medium text-primary underline underline-offset-2"
+            >
+              Back to Blog
+            </Link>
           </div>
-        </section>
-        <section className="py-16 text-center">
-          <BookOpen className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-          <p className="text-slate-600 mb-6">The blog post you're looking for doesn't exist.</p>
-          <Link href="/blog" className="text-primary font-semibold hover:underline">
-            Back to Blog
-          </Link>
-        </section>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-white min-h-screen">
-      <section className="bg-primary pt-32 pb-16">
-        <div className="container-padding text-center text-white">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-5xl font-bold font-display mb-4 text-white max-w-4xl mx-auto"
+    <div className="bg-background">
+      <article className="container-padding pt-[68px]">
+        <div className="mx-auto max-w-[68ch] py-16 lg:py-20">
+          <h1
+            className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]"
             data-testid="text-blog-post-title"
           >
             {post.title}
-          </motion.h1>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="flex items-center justify-center gap-6 text-blue-100"
-          >
-            <span className="flex items-center gap-2">
-              <User className="w-4 h-4" />
-              {post.author}
-            </span>
-            <span className="flex items-center gap-2">
-              <Calendar className="w-4 h-4" />
-              {formatDate(post.publishedAt)}
-            </span>
-          </motion.div>
-        </div>
-      </section>
+          </h1>
 
-      <section className="py-16">
-        <div className="container-padding max-w-3xl mx-auto">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline mb-8" data-testid="link-back-to-blog">
-            <ArrowLeft className="w-4 h-4" />
-            Back to Blog
-          </Link>
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-muted-foreground">
+            <span>{post.author}</span>
+            {post.publishedAt && <span aria-hidden="true">·</span>}
+            {post.publishedAt && (
+              <time
+                dateTime={new Date(post.publishedAt).toISOString()}
+                className="tabular"
+              >
+                {formatDate(post.publishedAt)}
+              </time>
+            )}
+          </div>
+
+          <div className="mt-8 border-t border-border" />
 
           {post.coverImage && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-10 rounded-xl overflow-hidden shadow-lg"
-            >
-              <img
-                src={post.coverImage}
-                alt={post.title}
-                className="w-full h-auto"
-              />
-            </motion.div>
+            <img
+              src={post.coverImage}
+              alt={post.title}
+              className="mt-8 w-full rounded-md border border-border"
+            />
           )}
 
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="prose prose-lg prose-slate max-w-none prose-headings:font-display prose-headings:text-slate-900 prose-a:text-primary"
+          <div
+            className="mt-8 max-w-[68ch] text-[16.5px] leading-[1.75] text-foreground [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:my-7 [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-5 [&_blockquote]:text-muted-foreground [&_code]:rounded-sm [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em] [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-[1.15rem] [&_h2]:font-semibold [&_h2]:leading-[1.4] [&_h2]:tracking-[-0.01em] [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-[1.02rem] [&_h3]:font-semibold [&_h3]:leading-[1.4] [&_hr]:my-10 [&_hr]:border-border [&_img]:my-7 [&_img]:w-full [&_img]:rounded-md [&_img]:border [&_img]:border-border [&_li]:my-1.5 [&_li]:leading-[1.7] [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-5 [&_pre]:my-6 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface [&_pre]:p-4 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-5"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }}
             data-testid="blog-post-content"
           />
+
+          <div className="mt-12 border-t border-border pt-6">
+            <Link
+              href="/blog"
+              className="text-[15px] font-medium text-primary underline underline-offset-2"
+              data-testid="link-back-to-blog"
+            >
+              Back to Blog
+            </Link>
+          </div>
         </div>
-      </section>
+      </article>
     </div>
   );
 }

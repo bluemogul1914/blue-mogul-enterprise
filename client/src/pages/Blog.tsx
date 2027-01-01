@@ -1,7 +1,4 @@
 import { Link } from "wouter";
-import { motion } from "framer-motion";
-import { Calendar, User, ArrowRight, BookOpen } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
 import type { BlogPost } from "@shared/schema";
 
@@ -19,113 +16,79 @@ export default function Blog() {
     });
   };
 
+  const hasPosts = Boolean(posts && posts.length > 0);
+
   return (
-    <div className="bg-white min-h-screen">
-      <section className="bg-primary pt-32 pb-16">
-        <div className="container-padding text-center text-white">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold font-display mb-4 text-white"
-          >
-            Blog
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-blue-100 max-w-2xl mx-auto"
-          >
-            Insights, updates, and expert advice on IT management, cybersecurity, and business technology.
-          </motion.p>
+    <div className="bg-background">
+      <section className="border-b border-border">
+        <div className="container-padding pt-[68px]">
+          <div className="max-w-[62ch] py-16 lg:py-20">
+            <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
+              Blog
+            </h1>
+            <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-muted-foreground">
+              Insights, updates, and expert advice on IT management, cybersecurity, and
+              business technology.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="container-padding">
-          {isLoading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map((i) => (
-                <Card key={i} className="overflow-hidden animate-pulse">
-                  <div className="h-48 bg-slate-200" />
-                  <CardContent className="p-6">
-                    <div className="h-4 bg-slate-200 rounded w-1/3 mb-3" />
-                    <div className="h-6 bg-slate-200 rounded w-full mb-3" />
-                    <div className="h-4 bg-slate-200 rounded w-full mb-2" />
-                    <div className="h-4 bg-slate-200 rounded w-2/3" />
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          ) : posts && posts.length > 0 ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {posts.map((post, index) => (
-                <motion.div
-                  key={post.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
+      <section className="container-padding py-14 lg:py-16">
+        {isLoading ? (
+          <div aria-busy="true" aria-live="polite">
+            {[1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="grid gap-3 border-t border-border py-7 first:border-t-0 md:grid-cols-[1fr_auto] md:items-baseline md:gap-10"
+              >
+                <div className="animate-pulse motion-reduce:animate-none">
+                  <div className="h-4 w-2/3 rounded-sm bg-muted" />
+                  <div className="mt-3 h-3 w-full max-w-[62ch] rounded-sm bg-muted" />
+                  <div className="mt-2 h-3 w-1/2 max-w-[62ch] rounded-sm bg-muted" />
+                </div>
+                <div className="h-3 w-24 rounded-sm bg-muted animate-pulse motion-reduce:animate-none md:justify-self-end" />
+              </div>
+            ))}
+          </div>
+        ) : hasPosts ? (
+          <ul className="border-b border-border">
+            {posts!.map((post) => (
+              <li
+                key={post.id}
+                className="border-t border-border"
+                data-testid={`card-blog-${post.id}`}
+              >
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group grid gap-2 py-7 md:grid-cols-[1fr_auto] md:items-baseline md:gap-10"
                 >
-                  <Link href={`/blog/${post.slug}`}>
-                    <Card
-                      className="overflow-hidden h-full cursor-pointer hover:shadow-lg transition-shadow"
-                      data-testid={`card-blog-${post.id}`}
+                  <div>
+                    <h2
+                      className="text-[17px] font-semibold text-foreground transition-colors group-hover:text-primary"
+                      data-testid={`text-blog-title-${post.id}`}
                     >
-                      {post.coverImage && (
-                        <div className="h-48 overflow-hidden">
-                          <img
-                            src={post.coverImage}
-                            alt={post.title}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      )}
-                      {!post.coverImage && (
-                        <div className="h-48 bg-gradient-to-br from-primary/10 to-primary/30 flex items-center justify-center">
-                          <BookOpen className="w-16 h-16 text-primary/40" />
-                        </div>
-                      )}
-                      <CardContent className="p-6">
-                        <div className="flex items-center gap-4 text-sm text-slate-500 mb-3">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="w-4 h-4" />
-                            {formatDate(post.publishedAt)}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <User className="w-4 h-4" />
-                            {post.author}
-                          </span>
-                        </div>
-                        <h2 className="text-xl font-bold text-slate-900 mb-3 line-clamp-2" data-testid={`text-blog-title-${post.id}`}>
-                          {post.title}
-                        </h2>
-                        <p className="text-slate-600 mb-4 line-clamp-3">
-                          {post.excerpt}
-                        </p>
-                        <span className="text-primary font-semibold flex items-center gap-1 text-sm">
-                          Read More <ArrowRight className="w-4 h-4" />
-                        </span>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-center py-20"
-            >
-              <BookOpen className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">Coming Soon</h2>
-              <p className="text-slate-600 max-w-md mx-auto">
-                We're working on bringing you expert insights on IT management, cybersecurity, and business technology. Check back soon!
-              </p>
-            </motion.div>
-          )}
-        </div>
+                      {post.title}
+                    </h2>
+                    <p className="mt-2 line-clamp-2 max-w-[62ch] text-[15px] leading-[1.65] text-muted-foreground md:line-clamp-1">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                  <time
+                    dateTime={post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined}
+                    className="tabular shrink-0 text-[13px] text-muted-foreground md:justify-self-end md:whitespace-nowrap"
+                  >
+                    {formatDate(post.publishedAt)}
+                  </time>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="max-w-[62ch] border-t border-border pt-7 text-[15px] leading-[1.65] text-muted-foreground">
+            No posts yet. When we publish, this is where they will appear.
+          </p>
+        )}
       </section>
     </div>
   );
