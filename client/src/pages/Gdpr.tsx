@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 const sections = [
   {
@@ -69,25 +70,17 @@ const sections = [
 export default function Gdpr() {
   return (
     <div>
-      <section className="border-b border-border">
-        <div className="container-padding pt-[68px]">
-          <div className="max-w-[68ch] pb-12 pt-14 lg:pb-16 lg:pt-20">
-            <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
-              GDPR Compliance
-            </h1>
-            <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-muted-foreground">
-              How Blue Mogul Enterprise, LLC handles personal data of individuals in the EEA and
-              the UK, and how to exercise your rights under the GDPR.
-            </p>
-            <p className="tabular mt-6 text-[13px] text-muted-foreground">
-              General Data Protection Regulation · Effective March 15, 2026
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title="GDPR Compliance"
+        intro="How Blue Mogul Enterprise, LLC handles personal data of individuals in the EEA and the UK, and how to exercise your rights under the GDPR."
+      >
+        <p className="tabular mt-6 text-[13px] text-[hsl(var(--navy-muted))]">
+          General Data Protection Regulation · Effective March 15, 2026
+        </p>
+      </PageHeader>
 
       <section className="container-padding">
-        <div className="max-w-[68ch] py-12 lg:py-16">
+        <div className="max-w-[68ch] py-12 lg:py-14">
           {sections.map((section, i) => (
             <div key={section.title}>
               <h2

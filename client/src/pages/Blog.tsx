@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import type { BlogPost } from "@shared/schema";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 export default function Blog() {
   const { data: posts, isLoading } = useQuery<BlogPost[]>({
@@ -20,21 +21,12 @@ export default function Blog() {
 
   return (
     <div className="bg-background">
-      <section className="border-b border-border">
-        <div className="container-padding pt-[68px]">
-          <div className="max-w-[62ch] py-16 lg:py-20">
-            <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
-              Blog
-            </h1>
-            <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-muted-foreground">
-              Insights, updates, and expert advice on IT management, cybersecurity, and
-              business technology.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title="Blog"
+        intro="Insights, updates, and expert advice on IT management, cybersecurity, and business technology."
+      />
 
-      <section className="container-padding py-14 lg:py-16">
+      <section className="container-padding py-12 lg:py-14">
         {isLoading ? (
           <div aria-busy="true" aria-live="polite">
             {[1, 2, 3].map((i) => (

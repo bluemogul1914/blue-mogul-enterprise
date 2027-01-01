@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 const sections = [
   {
@@ -69,25 +70,17 @@ const sections = [
 export default function Privacy() {
   return (
     <div>
-      <section className="border-b border-border">
-        <div className="container-padding pt-[68px]">
-          <div className="max-w-[68ch] pb-12 pt-14 lg:pb-16 lg:pt-20">
-            <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
-              Privacy Policy
-            </h1>
-            <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-muted-foreground">
-              How Blue Mogul Enterprise, LLC collects, uses and shares personal data, and the
-              rights you have over it.
-            </p>
-            <p className="tabular mt-6 text-[13px] text-muted-foreground">
-              Effective Date: March 15, 2026 · Version 1.0
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title="Privacy Policy"
+        intro="How Blue Mogul Enterprise, LLC collects, uses and shares personal data, and the rights you have over it."
+      >
+        <p className="tabular mt-6 text-[13px] text-[hsl(var(--navy-muted))]">
+          Effective Date: March 15, 2026 · Version 1.0
+        </p>
+      </PageHeader>
 
       <section className="container-padding">
-        <div className="max-w-[68ch] py-12 lg:py-16">
+        <div className="max-w-[68ch] py-12 lg:py-14">
           {sections.map((section, i) => (
             <div key={section.title}>
               <h2

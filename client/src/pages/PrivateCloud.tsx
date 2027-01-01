@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 const demoUrl = "https://nextcloud.bluemogul.us/";
 
@@ -224,48 +225,39 @@ const differences = [
 export default function PrivateCloud() {
   return (
     <>
-      <header className="border-b border-border">
-        <div className="container-padding pt-[68px]">
-          <div className="max-w-[62ch] py-16 lg:py-20">
-            <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
-              Take control of your <span className="text-primary">business data</span>
-            </h1>
-            <p className="mt-5 text-[17px] leading-[1.65] text-muted-foreground">
-              Professional Nextcloud hosting from Houston's veteran-owned MSP. No per-user fees.
-              Complete data privacy. Enterprise infrastructure.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Link
-                href="/contact"
-                className="rounded-md bg-primary px-6 py-3.5 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-[hsl(var(--primary-hover))]"
-              >
-                Get started — free consultation
-              </Link>
-              <a
-                href={demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-foreground"
-              >
-                Try our demo
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </a>
-            </div>
-
-            <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-4">
-              {facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt className="text-[13px] text-muted-foreground">{fact.label}</dt>
-                  <dd className="tabular mt-1 text-[15px] font-medium text-foreground">
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+      <PageHeader
+        title="Take control of your business data"
+        intro="Professional Nextcloud hosting from Houston's veteran-owned MSP. No per-user fees. Complete data privacy. Enterprise infrastructure."
+      >
+        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <Link
+            href="/contact"
+            className="rounded-md bg-white px-6 py-3.5 text-[15px] font-medium text-[hsl(var(--navy))] transition-colors hover:bg-[hsl(var(--link-on-dark))]"
+          >
+            Get started — free consultation
+          </Link>
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
+          >
+            Try our demo
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
         </div>
-      </header>
+
+        <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-4">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="text-[13px] text-[hsl(var(--navy-muted))]">{fact.label}</dt>
+              <dd className="tabular mt-1 text-[15px] font-medium text-[hsl(var(--navy-foreground))]">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </PageHeader>
 
       <div className="container-padding">
         <section className="border-b border-border py-12 lg:py-14">
@@ -554,7 +546,7 @@ export default function PrivateCloud() {
       </div>
 
       <section>
-        <div className="container-padding flex flex-col gap-7 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-20">
+        <div className="container-padding flex flex-col gap-7 py-12 lg:flex-row lg:items-end lg:justify-between lg:py-14">
           <div>
             <h2 className="text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[2rem]">
               Ready to take control of your data?

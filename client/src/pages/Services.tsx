@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 const groups = [
   {
@@ -47,20 +48,10 @@ const groups = [
 export default function Services() {
   return (
     <>
-      <header className="border-b border-border">
-        <div className="container-padding pt-[68px]">
-          <div className="py-16 lg:py-20">
-            <h1 className="max-w-[18ch] text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem] lg:text-[3.4rem]">
-              Services
-            </h1>
-            <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.65] text-muted-foreground">
-              IT, security, connectivity and voice for business and dealer clients across
-              Texas, Louisiana and North Carolina. Everything below is delivered by the same
-              team that answers the phone.
-            </p>
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        title="Services"
+        intro="IT, security, connectivity and voice for business and dealer clients across Texas, Louisiana and North Carolina. Everything below is delivered by the same team that answers the phone."
+      />
 
       <div className="container-padding">
         {groups.map((group) => (
@@ -89,7 +80,7 @@ export default function Services() {
         ))}
       </div>
 
-      <section className="container-padding py-16 lg:py-20">
+      <section className="container-padding py-12 lg:py-14">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <h2 className="max-w-[24ch] text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[2rem]">

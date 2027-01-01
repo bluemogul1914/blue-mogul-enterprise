@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import buildingImg from "@assets/2118_1773371443917.jpg";
 
 const facts = [
@@ -48,19 +49,10 @@ const partners = [
 export default function About() {
   return (
     <>
-      <header className="border-b border-border">
-        <div className="container-padding pt-[68px]">
-          <div className="max-w-[62ch] py-16 lg:py-20">
-            <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
-              About Blue Mogul
-            </h1>
-            <p className="mt-5 text-[17px] leading-[1.65] text-muted-foreground">
-              A veteran-owned managed service provider dedicated to empowering businesses with
-              reliable, secure, and innovative technology solutions.
-            </p>
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        title="About Blue Mogul"
+        intro="A veteran-owned managed service provider dedicated to empowering businesses with reliable, secure, and innovative technology solutions."
+      />
 
       <div className="container-padding">
         <section className="border-b border-border py-12 lg:py-14">
@@ -153,7 +145,7 @@ export default function About() {
       </div>
 
       <section>
-        <div className="container-padding flex flex-col gap-7 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-20">
+        <div className="container-padding flex flex-col gap-7 py-12 lg:flex-row lg:items-end lg:justify-between lg:py-14">
           <div>
             <h2 className="text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[2rem]">
               Join our growing list of partners

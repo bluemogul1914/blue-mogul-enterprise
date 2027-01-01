@@ -2,6 +2,7 @@ import { Link, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import DOMPurify from "dompurify";
 import type { BlogPost as BlogPostType } from "@shared/schema";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 export default function BlogPost() {
   const params = useParams<{ slug: string }>();
@@ -24,7 +25,7 @@ export default function BlogPost() {
       <div className="bg-background">
         <div className="container-padding pt-[68px]">
           <div
-            className="mx-auto max-w-[68ch] py-16 lg:py-20"
+            className="mx-auto max-w-[68ch] py-12 lg:py-14"
             aria-busy="true"
             aria-live="polite"
           >
@@ -45,53 +46,38 @@ export default function BlogPost() {
 
   if (!post) {
     return (
-      <div className="bg-background">
-        <div className="container-padding pt-[68px]">
-          <div className="mx-auto max-w-[68ch] py-16 lg:py-20">
-            <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
-              Post not found
-            </h1>
-            <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-muted-foreground">
-              The blog post you're looking for doesn't exist.
-            </p>
-            <Link
-              href="/blog"
-              className="mt-8 inline-block text-[15px] font-medium text-primary underline underline-offset-2"
-            >
-              Back to Blog
-            </Link>
-          </div>
-        </div>
+      <div className="bg-background pb-20 lg:pb-28">
+        <PageHeader
+          title="Post not found"
+          intro="The blog post you're looking for doesn't exist."
+        >
+          <Link
+            href="/blog"
+            className="mt-8 inline-block text-[15px] font-medium text-[hsl(var(--link-on-dark))] underline underline-offset-2"
+          >
+            Back to Blog
+          </Link>
+        </PageHeader>
       </div>
     );
   }
 
   return (
     <div className="bg-background">
-      <article className="container-padding pt-[68px]">
-        <div className="mx-auto max-w-[68ch] py-16 lg:py-20">
-          <h1
-            className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]"
-            data-testid="text-blog-post-title"
-          >
-            {post.title}
-          </h1>
+      <PageHeader title={post.title} titleTestId="text-blog-post-title">
+        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-[hsl(var(--navy-muted))]">
+          <span>{post.author}</span>
+          {post.publishedAt && <span aria-hidden="true">·</span>}
+          {post.publishedAt && (
+            <time dateTime={new Date(post.publishedAt).toISOString()} className="tabular">
+              {formatDate(post.publishedAt)}
+            </time>
+          )}
+        </div>
+      </PageHeader>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-muted-foreground">
-            <span>{post.author}</span>
-            {post.publishedAt && <span aria-hidden="true">·</span>}
-            {post.publishedAt && (
-              <time
-                dateTime={new Date(post.publishedAt).toISOString()}
-                className="tabular"
-              >
-                {formatDate(post.publishedAt)}
-              </time>
-            )}
-          </div>
-
-          <div className="mt-8 border-t border-border" />
-
+      <article className="container-padding">
+        <div className="mx-auto max-w-[68ch] py-12 lg:py-14">
           {post.coverImage && (
             <img
               src={post.coverImage}

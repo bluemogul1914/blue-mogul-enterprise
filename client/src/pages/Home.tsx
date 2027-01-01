@@ -54,7 +54,7 @@ export default function Home() {
       {/* Hero — navy band, as on the live site */}
       <section className="bg-[hsl(var(--navy))] text-[hsl(var(--navy-foreground))]">
         <div className="container-padding pt-[68px]">
-          <div className="grid gap-12 py-14 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:py-20">
+          <div className="grid gap-12 py-14 lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-16 lg:py-20">
 
             <div>
               <h1 className="max-w-[20ch] text-[2.4rem] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-[2.9rem] lg:text-[3.25rem]">

@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 // Existing destination — do not change.
 const PORTAL_URL = "https://portal.bluemogul.us";
@@ -22,44 +23,33 @@ const portalSections = [
 export default function ClientPortal() {
   return (
     <div className="bg-background">
-      {/* Intro */}
-      <section className="border-b border-border">
-        <div className="container-padding pt-[68px]">
-          <div className="max-w-[62ch] py-16 lg:py-24">
-            <h1 className="max-w-[20ch] text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
-              Your account, in <span className="text-primary">one portal.</span>
-            </h1>
-
-            <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.6] text-muted-foreground">
-              The Blue Mogul Suite portal holds your tickets, projects and billing. It is the
-              same record our team works from, so what you see is what we see.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a
-                href={PORTAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="button-portal-access"
-                className="rounded-md bg-primary px-6 py-3.5 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-[hsl(var(--primary-hover))]"
-              >
-                Open the portal
-              </a>
-              <Link
-                href="/contact"
-                data-testid="button-contact-support"
-                className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-foreground"
-              >
-                Ask us first
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-          </div>
+      <PageHeader
+        title="Your account, in one portal."
+        intro="The Blue Mogul Suite portal holds your tickets, projects and billing. It is the same record our team works from, so what you see is what we see."
+      >
+        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a
+            href={PORTAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="button-portal-access"
+            className="rounded-md bg-white px-6 py-3.5 text-[15px] font-medium text-[hsl(var(--navy))] transition-colors hover:bg-[hsl(var(--link-on-dark))]"
+          >
+            Open the portal
+          </a>
+          <Link
+            href="/contact"
+            data-testid="button-contact-support"
+            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
+          >
+            Ask us first
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
-      </section>
+      </PageHeader>
 
       {/* What is inside */}
-      <section className="container-padding py-16 lg:py-20">
+      <section className="container-padding py-12 lg:py-14">
         <h2 className="max-w-[26ch] text-[1.5rem] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[1.75rem]">
           Inside the portal
         </h2>

@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { insertMessageSchema, serviceOptions, type InsertMessage } from "@shared/schema";
 import { useCreateMessage } from "@/hooks/use-messages";
 import { Loader2 } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -52,21 +53,12 @@ export default function Contact() {
 
   return (
     <>
-      <header className="border-b border-border">
-        <div className="container-padding pt-[68px]">
-          <div className="max-w-[62ch] py-16 lg:py-20">
-            <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem]">
-              Contact
-            </h1>
-            <p className="mt-5 text-[17px] leading-[1.65] text-muted-foreground">
-              Tell us what is going on and we will tell you what we would do about it. Veteran-owned,
-              Houston-based, and old-fashioned about answering the phone.
-            </p>
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        title="Contact"
+        intro="Tell us what is going on and we will tell you what we would do about it. Veteran-owned, Houston-based, and old-fashioned about answering the phone."
+      />
 
-      <div className="container-padding py-14 lg:py-20">
+      <div className="container-padding py-12 lg:py-14">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
 
           <section aria-labelledby="direct-heading">
