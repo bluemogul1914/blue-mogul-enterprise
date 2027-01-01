@@ -32,8 +32,8 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="container-padding py-14">
+    <footer className="bg-[hsl(var(--navy))] text-[hsl(var(--navy-foreground))]">
+      <div className="container-padding py-12 lg:py-14">
         <div className="grid gap-10 md:grid-cols-[1.5fr_repeat(3,1fr)]">
 
           <div>
@@ -44,10 +44,10 @@ export function Footer() {
                   <path d="M6 12h7a4 4 0 0 1 0 8H6z" fill="#fff" opacity=".72" />
                 </svg>
               </span>
-              <span className="text-[15px] font-semibold text-foreground">Blue Mogul</span>
+              <span className="text-[15px] font-semibold">Blue Mogul</span>
             </Link>
 
-            <p className="mt-4 max-w-[36ch] text-[14px] leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-[36ch] text-[14px] leading-relaxed text-[hsl(var(--navy-muted))]">
               Veteran-owned Houston MSP delivering private cloud, managed IT and enterprise
               connectivity across Texas, Louisiana and North Carolina.
             </p>
@@ -55,17 +55,17 @@ export function Footer() {
             <div className="mt-5 space-y-1.5 text-[14px]">
               <a
                 href="tel:+13463095514"
-                className="tabular block text-foreground transition-colors hover:text-primary"
+                className="tabular block text-[hsl(var(--navy-foreground))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
               >
                 346.309.5514
               </a>
               <a
                 href="mailto:contact@bluemogul.biz"
-                className="block text-muted-foreground transition-colors hover:text-primary"
+                className="block text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
               >
                 contact@bluemogul.biz
               </a>
-              <p className="text-muted-foreground">801 Travis St, Houston, TX 77002</p>
+              <p className="text-[hsl(var(--navy-muted))]">801 Travis St, Houston, TX 77002</p>
             </div>
 
             <div className="mt-5 flex gap-2">
@@ -74,7 +74,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Blue Mogul on LinkedIn"
-                className="grid h-9 w-9 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground"
+                className="grid h-9 w-9 place-items-center rounded-md border border-white/15 text-[hsl(var(--navy-muted))] transition-colors hover:border-white/30 hover:text-[hsl(var(--navy-foreground))]"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -83,7 +83,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Blue Mogul on Facebook"
-                className="grid h-9 w-9 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground"
+                className="grid h-9 w-9 place-items-center rounded-md border border-white/15 text-[hsl(var(--navy-muted))] transition-colors hover:border-white/30 hover:text-[hsl(var(--navy-foreground))]"
               >
                 <Facebook className="h-4 w-4" />
               </a>
@@ -92,13 +92,15 @@ export function Footer() {
 
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <h2 className="text-[13px] font-medium text-foreground">{column.title}</h2>
+              <h2 className="text-[13px] font-medium text-[hsl(var(--navy-foreground))]">
+                {column.title}
+              </h2>
               <ul className="mt-3.5 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-[14px] text-muted-foreground transition-colors hover:text-primary"
+                      className="text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
                     >
                       {link.name}
                     </Link>
@@ -110,7 +112,7 @@ export function Footer() {
                       href="https://go.mypartner.io/business-financing/?ref=0014x000018k8VEAAY"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[14px] text-muted-foreground transition-colors hover:text-primary"
+                      className="text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
                     >
                       Financing
                     </a>
@@ -121,7 +123,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-[hsl(var(--navy-muted))] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Blue Mogul Enterprise, LLC. Veteran-owned.</p>
           <p>Houston, Texas — serving TX, LA and NC.</p>
         </div>

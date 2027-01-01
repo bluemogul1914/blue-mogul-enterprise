@@ -36,6 +36,13 @@
 
   --radius: 0.5rem;
 
+  /* Surfaces taken from the live site: navy hero and footer, slate bands,
+     brand blue for action bands. */
+  --navy: 222 47% 11%;
+  --navy-foreground: 210 40% 98%;
+  --navy-muted: 214 20% 78%;
+  --link-on-dark: 213 94% 78%;
+
   --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
