@@ -1,176 +1,114 @@
 import { Link } from "wouter";
-import { motion } from "framer-motion";
-import { Server, Shield, Globe, Phone, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
+
+const groups = [
+  {
+    title: "Managed IT",
+    summary:
+      "Complete IT management, tailored to what you actually run. We handle the heavy lifting so your team can focus on the business.",
+    capabilities: [
+      "Microsoft 365 management",
+      "Nextcloud integration",
+      "Automated patching",
+      "Desktop as a service",
+      "Cloud infrastructure support",
+    ],
+  },
+  {
+    title: "Cybersecurity",
+    summary:
+      "Enterprise-grade protection against modern threats, built on the assumption that something will eventually get through.",
+    capabilities: [
+      "Security audits",
+      "Endpoint protection",
+      "Continuous monitoring",
+      "Threat response",
+    ],
+  },
+  {
+    title: "Connectivity",
+    summary:
+      "Reliable high-speed connectivity is the backbone of a modern business. Fiber, wireless and 5G options through Blue Mogul Connect.",
+    capabilities: [
+      "Frontier fiber sales and install",
+      "Global 5G connectivity",
+      "Wireless backups",
+      "Redundant networks",
+    ],
+  },
+  {
+    title: "Voice",
+    summary:
+      "Modernise your communications. From Cloud PBX to SIP trunking, we keep the line clear for your team and your clients.",
+    capabilities: ["Cloud PBX systems", "SIP trunking", "Unified communications"],
+  },
+];
 
 export default function Services() {
   return (
-    <div className="bg-white min-h-screen">
-      {/* Header */}
-      <section className="bg-primary pt-32 pb-16">
-        <div className="container-padding text-center text-white">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold font-display mb-4 text-white"
-          >
-            Our Services
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-blue-100 max-w-2xl mx-auto"
-          >
-            Comprehensive IT solutions designed to optimize your business operations, enhance security, and provide reliable connectivity.
-          </motion.p>
-        </div>
-      </section>
-
-      <div className="container-padding py-20 space-y-32">
-        {/* Broadband */}
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-primary text-sm font-medium mb-6">
-              <Globe className="w-4 h-4" />
-              Connectivity
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900 mb-6">Broadband Solutions</h2>
-            <p className="text-lg text-slate-600 mb-6 leading-relaxed">
-              Reliable high-speed connectivity is the backbone of modern business. We offer diverse solutions including fiber, wireless, and global 5G options to keep you connected anywhere.
+    <>
+      <header className="border-b border-border">
+        <div className="container-padding pt-[68px]">
+          <div className="py-16 lg:py-20">
+            <h1 className="max-w-[18ch] text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-[3rem] lg:text-[3.4rem]">
+              Services
+            </h1>
+            <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.65] text-muted-foreground">
+              IT, security, connectivity and voice for business and dealer clients across
+              Texas, Louisiana and North Carolina. Everything below is delivered by the same
+              team that answers the phone.
             </p>
-            <ul className="space-y-3 mb-8">
-              {["High-speed Fiber Optics", "Global 5G Connectivity", "Wireless Backups", "Redundant Networks"].map(item => (
-                <li key={item} className="flex items-center gap-3 text-slate-700">
-                  <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-                    <Check className="w-4 h-4 text-green-600" />
-                  </div>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Link href="/contact">
-              <Button>Get Connected</Button>
-            </Link>
-          </motion.div>
-          <motion.div
-             initial={{ opacity: 0, x: 20 }}
-             whileInView={{ opacity: 1, x: 0 }}
-             viewport={{ once: true }}
-             className="relative"
-          >
-            {/* fiber optics abstract */}
-            <img 
-              src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=2070&auto=format&fit=crop"
-              alt="Broadband Solutions"
-              className="rounded-2xl shadow-2xl"
-            />
-          </motion.div>
-        </div>
-
-        {/* Voice */}
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <motion.div
-             initial={{ opacity: 0, x: -20 }}
-             whileInView={{ opacity: 1, x: 0 }}
-             viewport={{ once: true }}
-             className="order-2 md:order-1 relative"
-          >
-            {/* call center voip */}
-            <img 
-              src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2032&auto=format&fit=crop"
-              alt="Voice Solutions"
-              className="rounded-2xl shadow-2xl"
-            />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="order-1 md:order-2"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-primary text-sm font-medium mb-6">
-              <Phone className="w-4 h-4" />
-              Communication
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900 mb-6">Voice Solutions</h2>
-            <p className="text-lg text-slate-600 mb-6 leading-relaxed">
-              Modernize your communications with our advanced voice systems. From Cloud PBX to SIP Trunking, we ensure crystal clear communication for your team and clients.
-            </p>
-            <ul className="space-y-3 mb-8">
-              {["Cloud PBX Systems", "SIP Trunking", "Unified Communications"].map(item => (
-                <li key={item} className="flex items-center gap-3 text-slate-700">
-                  <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-                    <Check className="w-4 h-4 text-green-600" />
-                  </div>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Link href="/contact">
-              <Button>Upgrade Your Phone System</Button>
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Managed IT & Security Grid */}
-        <div>
-          <SectionHeading title="More Services" className="mb-12" />
-          <div className="grid md:grid-cols-2 gap-8">
-             <Card className="bg-slate-50 border-none shadow-md">
-               <CardContent className="p-8">
-                 <Server className="w-10 h-10 text-primary mb-6" />
-                 <h3 className="text-2xl font-bold text-slate-900 mb-4">Managed IT Services</h3>
-                 <p className="text-slate-600 mb-6 leading-relaxed">
-                   Complete IT management tailored to your needs. We handle the heavy lifting so you can focus on your business.
-                 </p>
-                 <ul className="space-y-2 mb-6">
-                   <li className="flex items-center gap-2 text-sm text-slate-700"><div className="w-1.5 h-1.5 bg-primary rounded-full" />Office365 Management</li>
-                   <li className="flex items-center gap-2 text-sm text-slate-700"><div className="w-1.5 h-1.5 bg-primary rounded-full" />Nextcloud Integration</li>
-                   <li className="flex items-center gap-2 text-sm text-slate-700"><div className="w-1.5 h-1.5 bg-primary rounded-full" />Automated Patching</li>
-                   <li className="flex items-center gap-2 text-sm text-slate-700"><div className="w-1.5 h-1.5 bg-primary rounded-full" />DaaS (Desktop as a Service)</li>
-                 </ul>
-               </CardContent>
-             </Card>
-
-             <Card className="bg-slate-50 border-none shadow-md">
-               <CardContent className="p-8">
-                 <Shield className="w-10 h-10 text-primary mb-6" />
-                 <h3 className="text-2xl font-bold text-slate-900 mb-4">Cybersecurity Solutions</h3>
-                 <p className="text-slate-600 mb-6 leading-relaxed">
-                   Protect your organization with enterprise-grade security. We provide comprehensive protection against modern threats.
-                 </p>
-                 <ul className="space-y-2 mb-6">
-                   <li className="flex items-center gap-2 text-sm text-slate-700"><div className="w-1.5 h-1.5 bg-primary rounded-full" />Security Audits</li>
-                   <li className="flex items-center gap-2 text-sm text-slate-700"><div className="w-1.5 h-1.5 bg-primary rounded-full" />Endpoint Protection</li>
-                   <li className="flex items-center gap-2 text-sm text-slate-700"><div className="w-1.5 h-1.5 bg-primary rounded-full" />Continuous Monitoring</li>
-                   <li className="flex items-center gap-2 text-sm text-slate-700"><div className="w-1.5 h-1.5 bg-primary rounded-full" />Threat Response</li>
-                 </ul>
-               </CardContent>
-             </Card>
           </div>
         </div>
+      </header>
+
+      <div className="container-padding">
+        {groups.map((group) => (
+          <section key={group.title} className="border-b border-border py-12 lg:py-14">
+            <div className="grid gap-8 lg:grid-cols-[220px_1fr_1fr] lg:gap-12">
+              <h2 className="text-[1.35rem] font-semibold leading-[1.2] tracking-[-0.02em] text-foreground">
+                {group.title}
+              </h2>
+
+              <p className="max-w-[58ch] text-[15px] leading-[1.7] text-muted-foreground">
+                {group.summary}
+              </p>
+
+              <ul className="max-w-[38ch] space-y-2.5">
+                {group.capabilities.map((capability) => (
+                  <li
+                    key={capability}
+                    className="border-t border-border pt-2.5 text-[15px] text-foreground first:border-t-0 first:pt-0"
+                  >
+                    {capability}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))}
       </div>
 
-      <section className="bg-primary py-16 text-center text-white">
-        <div className="container-padding">
-          <h2 className="text-3xl font-bold mb-6 text-white">Need a custom solution?</h2>
-          <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
-            Every business is unique. Contact us to discuss a tailored IT strategy that fits your specific goals and budget.
-          </p>
-          <Link href="/contact">
-            <Button size="lg" className="bg-white text-primary hover:bg-blue-50">
-              Contact Sales
-            </Button>
+      <section className="container-padding py-16 lg:py-20">
+        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <h2 className="max-w-[24ch] text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[2rem]">
+              Need something that is not on this list?
+            </h2>
+            <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.65] text-muted-foreground">
+              Every business is different. Tell us what you are trying to do and we will say
+              plainly whether we are the right shop for it.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex w-fit items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-[hsl(var(--primary-hover))]"
+          >
+            Talk to us
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
-    </div>
+    </>
   );
 }
