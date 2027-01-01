@@ -1,83 +1,129 @@
 import { Link } from "wouter";
-import { Shield, MapPin, Mail, Phone, Facebook, Linkedin } from "lucide-react";
+import { Linkedin, Facebook } from "lucide-react";
+
+const columns = [
+  {
+    title: "Services",
+    links: [
+      { name: "Managed IT", href: "/services" },
+      { name: "Cybersecurity", href: "/services" },
+      { name: "Broadband & voice", href: "/services" },
+      { name: "Private cloud", href: "/private-cloud" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { name: "About", href: "/about" },
+      { name: "Blog", href: "/blog" },
+      { name: "Contact", href: "/contact" },
+      { name: "Client portal", href: "/client-portal" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { name: "Privacy", href: "/privacy" },
+      { name: "Terms", href: "/terms" },
+      { name: "GDPR", href: "/gdpr" },
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-20 pb-10">
-      <div className="container-padding">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Brand */}
-          <div className="space-y-6">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="p-2 bg-primary rounded-lg text-white">
-                <Shield className="h-6 w-6" />
-              </div>
-              <span className="text-xl font-display font-bold text-white tracking-tight">
-                Blue Mogul
+    <footer className="border-t border-border bg-surface">
+      <div className="container-padding py-14">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_repeat(3,1fr)]">
+
+          <div>
+            <Link href="/" className="flex items-center gap-2.5" aria-label="Blue Mogul Enterprise — home">
+              <span className="grid h-7 w-7 place-items-center rounded-[5px] bg-primary">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+                  <path d="M6 4h6.2a4 4 0 0 1 0 8H6z" fill="#fff" />
+                  <path d="M6 12h7a4 4 0 0 1 0 8H6z" fill="#fff" opacity=".72" />
+                </svg>
               </span>
+              <span className="text-[15px] font-semibold text-foreground">Blue Mogul</span>
             </Link>
-            <p className="text-slate-400 leading-relaxed">
-              Veteran-owned Houston MSP delivering private cloud, managed IT, and enterprise connectivity across Texas, Louisiana, and North Carolina.
+
+            <p className="mt-4 max-w-[36ch] text-[14px] leading-relaxed text-muted-foreground">
+              Veteran-owned Houston MSP delivering private cloud, managed IT and enterprise
+              connectivity across Texas, Louisiana and North Carolina.
             </p>
-            <div className="flex gap-4">
-              <a href="https://linkedin.com/company/bluemogul" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-slate-800 hover:bg-primary transition-colors text-white">
-                <Linkedin className="h-5 w-5" />
+
+            <div className="mt-5 space-y-1.5 text-[14px]">
+              <a
+                href="tel:+13463095514"
+                className="tabular block text-foreground transition-colors hover:text-primary"
+              >
+                346.309.5514
               </a>
-              <a href="https://www.facebook.com/BlueMogul/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-slate-800 hover:bg-primary transition-colors text-white">
-                <Facebook className="h-5 w-5" />
+              <a
+                href="mailto:contact@bluemogul.biz"
+                className="block text-muted-foreground transition-colors hover:text-primary"
+              >
+                contact@bluemogul.biz
+              </a>
+              <p className="text-muted-foreground">801 Travis St, Houston, TX 77002</p>
+            </div>
+
+            <div className="mt-5 flex gap-2">
+              <a
+                href="https://linkedin.com/company/bluemogul"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Blue Mogul on LinkedIn"
+                className="grid h-9 w-9 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/BlueMogul/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Blue Mogul on Facebook"
+                className="grid h-9 w-9 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground"
+              >
+                <Facebook className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Company</h3>
-            <ul className="space-y-4">
-              <li><Link href="/about" className="hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">Services</Link></li>
-              <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-              <li><a href="https://go.mypartner.io/business-financing/?ref=0014x000018k8VEAAY" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Financing</a></li>
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Services</h3>
-            <ul className="space-y-4">
-              <li><Link href="/services" className="hover:text-primary transition-colors">Broadband Solutions</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">Voice Services</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">Managed IT Services</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">Cybersecurity</Link></li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Contact Us</h3>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                <span>801 Travis St<br />Houston, TX 77002</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-primary shrink-0" />
-                <a href="tel:+13463095514" className="hover:text-white transition-colors">346.309.5514</a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-primary shrink-0" />
-                <span>contact@bluemogul.biz</span>
-              </li>
-            </ul>
-          </div>
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h2 className="text-[13px] font-medium text-foreground">{column.title}</h2>
+              <ul className="mt-3.5 space-y-2.5">
+                {column.links.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      className="text-[14px] text-muted-foreground transition-colors hover:text-primary"
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+                {column.title === "Company" && (
+                  <li>
+                    <a
+                      href="https://go.mypartner.io/business-financing/?ref=0014x000018k8VEAAY"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[14px] text-muted-foreground transition-colors hover:text-primary"
+                    >
+                      Financing
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
-          <p>© 2026 Blue Mogul Enterprise, LLC. All rights reserved. | Veteran-Owned | Houston, Texas</p>
-          <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-            <Link href="/gdpr" className="hover:text-white transition-colors">GDPR</Link>
-          </div>
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Blue Mogul Enterprise, LLC. Veteran-owned.</p>
+          <p>Houston, Texas — serving TX, LA and NC.</p>
         </div>
       </div>
     </footer>
