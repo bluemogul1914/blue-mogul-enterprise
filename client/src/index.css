@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Terminal Noir - Minimal Brutalist */
+  --background: 0 0% 4%;       /* #0a0a0a */
+  --foreground: 0 0% 96%;     /* #f5f5f5 */
+  --surface: 0 0% 8%;         /* #141414 */
+  --border: 0 0% 16%;          /* #2a2a2a */
+
+  --primary: 145 100% 50%;     /* #00ff88 - Electric green */
+  --primary-foreground: 0 0% 4%;
+  --primary-border: 145 100% 50%;
+
+  --secondary: 0 0% 16%;
+  --secondary-foreground: 0 0% 96%;
+
+  --muted: 0 0% 53%;           /* #888888 - Muted gray */
+  --muted-foreground: 0 0% 53%;
+
+  --accent: 145 100% 50%;     /* #00ff88 */
+  --accent-foreground: 0 0% 4%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --input: 0 0% 16%;
+  --ring: 145 100% 50%;
+
+  --radius: 0.125rem;          /* Sharp edges - 2px */
+  --radius-lg: 0.25rem;       /* 4px max for brutalist */
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border) / 1);
+  }
+  body {
+    background-color: hsl(var(--background) / 1);
+    color: hsl(var(--foreground) / 1);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #0a0a0a;
+    color: #f5f5f5;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: #f5f5f5;
+  }
+}
+
+/* Custom Utilities */
+.text-gradient {
+  background: linear-gradient(to right, hsl(145 100% 50%), #00ff88, #00cc6a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-accent {
+  color: #00ff88;
+}
+
+.bg-accent {
+  background-color: #00ff88;
+}
+
+.border-accent {
+  border-color: #00ff88;
+}
+
+.shadow-accent\/20 {
+  --tw-shadow-color: rgb(0 255 136 / 0.2);
+}
+
+.section-padding {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.container-padding {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 640px) {
+  .container-padding {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-padding {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Subtle grid pattern for backgrounds */
+.bg-grid {
+  background-image: 
+    linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Glowing accent effect */
+.glow-accent {
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
