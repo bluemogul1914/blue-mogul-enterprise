@@ -6,9 +6,12 @@ export default {
   theme: {
     extend: {
       borderRadius: {
-        lg: ".5625rem", /* 9px */
-        md: ".375rem", /* 6px */
-        sm: ".1875rem", /* 3px */
+        none: "0",
+        sm: "0.125rem",
+        DEFAULT: "0.25rem",
+        md: "0.375rem",
+        lg: "0.5rem",
+        full: "9999px",
       },
       colors: {
         // Flat / base colors (regular buttons)
@@ -80,6 +83,15 @@ export default {
           away: "rgb(245 158 11)",
           busy: "rgb(239 68 68)",
           offline: "rgb(156 163 175)",
+        },
+        // Terminal Noir accent colors
+        terminal: {
+          DEFAULT: "#00ff88",
+          hover: "#00cc6a",
+          bg: "#0a0a0a",
+          surface: "#141414",
+          border: "#2a2a2a",
+          muted: "#888888",
         },
       },
       fontFamily: {
