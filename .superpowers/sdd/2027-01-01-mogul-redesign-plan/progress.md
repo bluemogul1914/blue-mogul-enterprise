@@ -3,7 +3,7 @@
 Pre-flight: no shared interfaces (all tasks build on CSS variables from Task 1)
 
 Task 1: complete (build: vite build → ✓ built in 4.36s)
-Task 2: pending
+Task 2: complete (build: vite build → ✓ built in 4.37s)
 Task 3: pending
 Task 4: pending
 Task 5: pending

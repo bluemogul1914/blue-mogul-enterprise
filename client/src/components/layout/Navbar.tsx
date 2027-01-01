@@ -30,19 +30,18 @@ export function Navbar() {
       className={cn(
         "fixed w-full z-50 transition-all duration-300",
         scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-md border-b border-gray-100 py-3"
+          ? "bg-[#0a0a0a]/95 backdrop-blur-md border-b border-[#2a2a2a] py-3"
           : "bg-transparent py-5"
       )}
     >
       <div className="container-padding flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="p-2 bg-primary rounded-lg text-white group-hover:bg-blue-700 transition-colors">
+          <div className="p-2 bg-[#00ff88] rounded-lg text-black group-hover:bg-[#00cc6a] transition-colors">
             <Shield className="h-6 w-6" />
           </div>
           <span className={cn(
-            "text-xl font-display font-bold tracking-tight",
-            scrolled ? "text-slate-900" : "text-slate-900 lg:text-slate-900"
+            "text-xl font-display font-bold tracking-tight text-[#f5f5f5]"
           )}>
             Blue Mogul
           </span>
@@ -55,17 +54,17 @@ export function Navbar() {
               key={item.name}
               href={item.href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
+                "text-sm font-medium transition-colors",
                 location === item.href
-                  ? "text-primary font-semibold"
-                  : "text-slate-600"
+                  ? "text-[#f5f5f5] font-semibold border-b-2 border-[#00ff88]"
+                  : "text-[#888888] hover:text-[#00ff88]"
               )}
             >
               {item.name}
             </Link>
           ))}
           <Link href="/client-portal">
-            <Button className="font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/30">
+            <Button className="bg-[#00ff88] text-black hover:bg-[#00cc6a] font-semibold shadow-lg shadow-[#00ff88]/20">
               Client Portal
             </Button>
           </Link>
@@ -73,7 +72,7 @@ export function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 text-slate-600 hover:text-primary transition-colors"
+          className="md:hidden p-2 text-[#888888] hover:text-[#00ff88] transition-colors"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -82,17 +81,17 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-full left-0 w-full bg-white border-b border-gray-100 shadow-xl md:hidden animate-in slide-in-from-top-5">
+        <div className="absolute top-full left-0 w-full bg-[#0a0a0a] border-b border-[#2a2a2a] shadow-xl md:hidden animate-in slide-in-from-top-5">
           <div className="flex flex-col p-4 space-y-4">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "px-4 py-2 rounded-md text-sm font-medium transition-colors hover:bg-slate-50",
+                  "px-4 py-2 rounded-sm text-sm font-medium transition-colors hover:bg-[#141414]",
                   location === item.href
-                    ? "text-primary bg-primary/5"
-                    : "text-slate-600"
+                    ? "text-[#00ff88] bg-[#141414]"
+                    : "text-[#888888]"
                 )}
                 onClick={() => setIsOpen(false)}
               >
@@ -100,7 +99,7 @@ export function Navbar() {
               </Link>
             ))}
             <Link href="/client-portal" onClick={() => setIsOpen(false)}>
-              <Button className="w-full">Client Portal</Button>
+              <Button className="w-full bg-[#00ff88] text-black hover:bg-[#00cc6a]">Client Portal</Button>
             </Link>
           </div>
         </div>
