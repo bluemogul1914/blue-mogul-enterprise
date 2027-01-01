@@ -10,6 +10,9 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 
 const app = express();
+// Behind Cloudflare -> tunnel -> Traefik, so trust the proxy hops: without this the
+// rate limiter keys every visitor as one IP and rejects them together.
+app.set("trust proxy", 2);
 const httpServer = createServer(app);
 
 // Security: Set HTTP security headers
