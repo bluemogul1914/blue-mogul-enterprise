@@ -10,9 +10,18 @@ import { insertBlogPostSchema } from "@shared/schema";
 // Strict rate limiter for chat endpoint
 const chatLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute
-  max: 10, // limit each IP to 10 chat requests per minute
+  max: 10, // limit each visitor to 10 chat requests per minute
   statusCode: 429,
   message: "Too many chat requests, please slow down.",
+  // Cloudflare always sets CF-Connecting-IP and it survives to the origin, whereas
+  // X-Forwarded-For is rewritten by Traefik to the proxy's own address — so keying on
+  // req.ip would put every visitor on the site into one bucket.
+  keyGenerator: (req) => {
+    const cf = req.headers["cf-connecting-ip"];
+    const ip = Array.isArray(cf) ? cf[0] : cf;
+    return ip || req.ip || "unknown";
+  },
+  validate: { xForwardedForHeader: false, keyGeneratorIpFallback: false },
 });
 
 export async function registerRoutes(
