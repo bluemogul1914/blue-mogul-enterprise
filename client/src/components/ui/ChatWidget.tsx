@@ -67,6 +67,21 @@ export function ChatWidget() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  // Sales vs Support is an explicit choice, not inferred from the message.
+  const [mode, setMode] = useState<"support" | "sales">("support");
+  // One conversation per visitor. A hardcoded id would make every visitor share a transcript.
+  const [sessionId] = useState(() => {
+    try {
+      const key = "bm-chat-session";
+      const existing = sessionStorage.getItem(key);
+      if (existing) return existing;
+      const id = `web-${Math.random().toString(36).slice(2, 10)}`;
+      sessionStorage.setItem(key, id);
+      return id;
+    } catch {
+      return `web-${Math.random().toString(36).slice(2, 10)}`;
+    }
+  });
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -92,7 +107,7 @@ export function ChatWidget() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, sessionId: "chat-widget" }),
+        body: JSON.stringify({ message: text, sessionId, mode }),
       });
 
       const data = await res.json();
@@ -209,8 +224,27 @@ export function ChatWidget() {
               <div ref={bottomRef} />
             </div>
 
+            {/* Sales vs support — explicit buttons, no intent guessing */}
+            <div className="px-3 pt-3 flex gap-2 flex-shrink-0 bg-white border-t border-slate-100">
+              {(["support", "sales"] as const).map((m) => (
+                <button
+                  key={m}
+                  onClick={() => setMode(m)}
+                  disabled={loading}
+                  className={`text-xs px-3 py-1.5 rounded-full border transition-colors disabled:opacity-50 ${
+                    mode === m
+                      ? "bg-primary text-white border-primary"
+                      : "bg-slate-50 text-slate-600 border-slate-200 hover:border-primary/40"
+                  }`}
+                  data-testid={`button-chat-mode-${m}`}
+                >
+                  {m === "support" ? "Technical support" : "Sales & pricing"}
+                </button>
+              ))}
+            </div>
+
             {/* Input */}
-            <div className="p-3 bg-white border-t border-slate-100 flex gap-2 flex-shrink-0">
+            <div className="px-3 pb-3 pt-2 bg-white flex gap-2 flex-shrink-0">
               <input
                 ref={inputRef}
                 type="text"

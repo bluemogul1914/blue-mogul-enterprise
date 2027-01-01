@@ -131,17 +131,20 @@ export async function registerRoutes(
 
     const payload = {
       message,
-      mode: "query",
+      // "support" or "sales" — chosen by the widget's buttons, mapped to an agent by the gateway.
+      mode: req.body?.mode === "sales" ? "sales" : "support",
       sessionId: sessionId || "chat-widget",
     };
 
     console.log("[Chat] Sending request to Hermes:", JSON.stringify(payload));
 
     try {
+      const gatewaySecret = process.env.HERMES_GATEWAY_SECRET;
       const response = await fetch(`${hermesUrl}/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...(gatewaySecret ? { "X-Gateway-Secret": gatewaySecret } : {}),
         },
         body: JSON.stringify(payload),
       });
