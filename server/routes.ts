@@ -4,7 +4,6 @@ import rateLimit from "express-rate-limit";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { createHubSpotContact } from "./hubspot";
 import { insertBlogPostSchema } from "@shared/schema";
 
 // Strict rate limiter for chat endpoint
@@ -35,14 +34,30 @@ export async function registerRoutes(
       const message = await storage.createMessage(input);
       
       try {
-        await createHubSpotContact({
-          name: input.name,
-          email: input.email,
-          message: `[${input.service}] ${input.message}`,
-          service: input.service,
-        });
-      } catch (hubspotError) {
-        console.error('HubSpot submission error:', hubspotError);
+        // Leads go to the Blue Mogul Suite CRM via the gateway (which holds the portal
+        // credentials). HubSpot is no longer used.
+        const gatewayUrl = process.env.HERMES_GATEWAY_URL;
+        if (gatewayUrl) {
+          const gatewaySecret = process.env.HERMES_GATEWAY_SECRET;
+          await fetch(`${gatewayUrl}/lead`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(gatewaySecret ? { "X-Gateway-Secret": gatewaySecret } : {}),
+            },
+            body: JSON.stringify({
+              name: input.name,
+              email: input.email,
+              message: `[${input.service}] ${input.message}`,
+              service: input.service,
+              source: "contact_form",
+            }),
+          });
+        } else {
+          console.error('HERMES_GATEWAY_URL is not set; contact form lead not recorded');
+        }
+      } catch (crmError) {
+        console.error('CRM submission error:', crmError);
       }
       
       res.status(201).json(message);
@@ -125,10 +140,6 @@ export async function registerRoutes(
     res.json({ message: "Blog post deleted" });
   });
 
-  const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
-  // One lead per visitor session, so a chatty visitor doesn't create duplicate contacts.
-  const handedOffSessions = new Set<string>();
-
   app.post("/api/chat", chatLimiter, async (req, res) => {
     const { message, sessionId } = req.body;
 
@@ -180,35 +191,9 @@ export async function registerRoutes(
       }
 
       const reply = data.textResponse || data.text || data.message || "No response received";
-
-      // Make the promise real. Care and Closer both tell visitors "a team member will
-      // follow up"; without this, that email address was simply discarded. Same HubSpot
-      // path the contact form uses, so leads land in one place.
-      let handoff = false;
-      const visitorEmail = message.match(EMAIL_PATTERN)?.[0];
-      if (visitorEmail && !handedOffSessions.has(payload.sessionId)) {
-        handedOffSessions.add(payload.sessionId);
-        try {
-          const result = await createHubSpotContact({
-            name: "",
-            email: visitorEmail,
-            service: payload.mode === "sales" ? "Website chat (sales)" : "Website chat (support)",
-            message: [
-              `Website chat handoff — ${payload.mode}`,
-              `Session: ${payload.sessionId}`,
-              "",
-              `Visitor: ${message}`,
-              `Assistant: ${reply}`,
-            ].join("\n"),
-          });
-          handoff = Boolean(result?.success);
-          console.log(`[Chat] handoff -> HubSpot contact ${result?.contactId ?? "unknown"}`);
-        } catch (err: any) {
-          console.error("[Chat] handoff failed:", err?.message || err);
-        }
-      }
-
-      res.json({ reply, handoff });
+      // The CRM handoff happens in the gateway: it holds the transcript and the portal
+      // credentials, and reports back whether a lead was created (data.handoff).
+      res.json({ reply, handoff: Boolean(data.handoff) });
     } catch (err: any) {
       console.error("[Chat] Fetch error:", err);
       res.status(500).json({ message: "Failed to reach chat service", error: err.message });
