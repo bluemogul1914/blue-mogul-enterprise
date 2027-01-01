@@ -116,6 +116,10 @@ export async function registerRoutes(
     res.json({ message: "Blog post deleted" });
   });
 
+  const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+  // One lead per visitor session, so a chatty visitor doesn't create duplicate contacts.
+  const handedOffSessions = new Set<string>();
+
   app.post("/api/chat", chatLimiter, async (req, res) => {
     const { message, sessionId } = req.body;
 
@@ -167,7 +171,35 @@ export async function registerRoutes(
       }
 
       const reply = data.textResponse || data.text || data.message || "No response received";
-      res.json({ reply });
+
+      // Make the promise real. Care and Closer both tell visitors "a team member will
+      // follow up"; without this, that email address was simply discarded. Same HubSpot
+      // path the contact form uses, so leads land in one place.
+      let handoff = false;
+      const visitorEmail = message.match(EMAIL_PATTERN)?.[0];
+      if (visitorEmail && !handedOffSessions.has(payload.sessionId)) {
+        handedOffSessions.add(payload.sessionId);
+        try {
+          const result = await createHubSpotContact({
+            name: "",
+            email: visitorEmail,
+            service: payload.mode === "sales" ? "Website chat (sales)" : "Website chat (support)",
+            message: [
+              `Website chat handoff — ${payload.mode}`,
+              `Session: ${payload.sessionId}`,
+              "",
+              `Visitor: ${message}`,
+              `Assistant: ${reply}`,
+            ].join("\n"),
+          });
+          handoff = Boolean(result?.success);
+          console.log(`[Chat] handoff -> HubSpot contact ${result?.contactId ?? "unknown"}`);
+        } catch (err: any) {
+          console.error("[Chat] handoff failed:", err?.message || err);
+        }
+      }
+
+      res.json({ reply, handoff });
     } catch (err: any) {
       console.error("[Chat] Fetch error:", err);
       res.status(500).json({ message: "Failed to reach chat service", error: err.message });
