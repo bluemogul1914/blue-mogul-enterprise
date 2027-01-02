@@ -164,7 +164,7 @@ export default function Home() {
               </p>
               <Link
                 href={service.href}
-                className="inline-flex items-center gap-1 text-[14px] font-medium text-primary md:justify-self-end"
+                className="inline-flex min-h-6 items-center gap-1 text-[14px] font-medium text-primary md:justify-self-end"
               >
                 Details
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -275,7 +275,7 @@ export default function Home() {
             </Link>
             <a
               href="tel:+13463095514"
-              className="tabular text-[15px] font-medium text-primary-foreground"
+              className="tabular inline-flex min-h-6 items-center text-[15px] font-medium text-primary-foreground"
             >
               Or call 346.309.5514
             </a>
