@@ -5,7 +5,78 @@ import rateLimit from "express-rate-limit";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { insertBlogPostSchema } from "@shared/schema";
+import { insertBlogPostSchema, type InsertMessage } from "@shared/schema";
+import { createPortalLead, portalCrmConfigured } from "./portal-crm";
+
+/**
+ * Record one enquiry as a lead in Portal CRM.
+ *
+ * Order matters: the portal is the system of record, so try it directly first
+ * (this server holds the Cloudflare Access service token). If that fails or the
+ * credentials are absent, fall back to the chat gateway, which writes the same
+ * lead. Either way the outcome is logged — a lead that never landed is the one
+ * failure nobody notices until a customer chases it.
+ */
+async function recordLead(
+  input: InsertMessage
+): Promise<{ ok: boolean; via: string; detail: string }> {
+  const notes = `[${input.service ?? "unspecified"}] ${input.message}`;
+
+  if (portalCrmConfigured()) {
+    const direct = await createPortalLead({
+      name: input.name,
+      email: input.email,
+      notes,
+      serviceInterest: input.service ?? undefined,
+      source: "contact_form",
+      geography: /\bhouston\b/i.test(notes) ? "Houston" : undefined,
+    });
+    if (direct.ok) {
+      console.log(`contact form: Portal CRM lead created (${direct.detail})`);
+      return { ok: true, via: "portal", detail: direct.detail };
+    }
+    console.error(`contact form: Portal CRM rejected the lead — ${direct.detail}`);
+  } else {
+    console.error(
+      "contact form: CF_ACCESS_MCP_CLIENT_ID/SECRET not set; falling back to the gateway for CRM intake"
+    );
+  }
+
+  const gatewayUrl = process.env.HERMES_GATEWAY_URL;
+  if (!gatewayUrl) {
+    console.error("contact form: no CRM path available (no portal creds, no HERMES_GATEWAY_URL)");
+    return { ok: false, via: "none", detail: "CRM not configured" };
+  }
+
+  try {
+    const gatewaySecret = process.env.HERMES_GATEWAY_SECRET;
+    const res = await fetch(`${gatewayUrl}/lead`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(gatewaySecret ? { "X-Gateway-Secret": gatewaySecret } : {}),
+      },
+      body: JSON.stringify({
+        name: input.name,
+        email: input.email,
+        message: notes,
+        service: input.service,
+        source: "contact_form",
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) {
+      console.error(`contact form: gateway CRM intake failed — HTTP ${res.status}`);
+      return { ok: false, via: "gateway", detail: `HTTP ${res.status}` };
+    }
+    console.log("contact form: Portal CRM lead created via gateway");
+    return { ok: true, via: "gateway", detail: "lead created" };
+  } catch (crmError) {
+    const detail = crmError instanceof Error ? crmError.message : String(crmError);
+    console.error(`contact form: gateway CRM intake threw — ${detail}`);
+    return { ok: false, via: "gateway", detail };
+  }
+}
 
 /**
  * Blog writes are owner actions. Returns true when the request carries the
@@ -69,35 +140,13 @@ export async function registerRoutes(
       const input = api.messages.create.input.parse(req.body);
       
       const message = await storage.createMessage(input);
-      
-      try {
-        // Leads go to the Blue Mogul Suite CRM via the gateway (which holds the portal
-        // credentials). HubSpot is no longer used.
-        const gatewayUrl = process.env.HERMES_GATEWAY_URL;
-        if (gatewayUrl) {
-          const gatewaySecret = process.env.HERMES_GATEWAY_SECRET;
-          await fetch(`${gatewayUrl}/lead`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              ...(gatewaySecret ? { "X-Gateway-Secret": gatewaySecret } : {}),
-            },
-            body: JSON.stringify({
-              name: input.name,
-              email: input.email,
-              message: `[${input.service}] ${input.message}`,
-              service: input.service,
-              source: "contact_form",
-            }),
-          });
-        } else {
-          console.error('HERMES_GATEWAY_URL is not set; contact form lead not recorded');
-        }
-      } catch (crmError) {
-        console.error('CRM submission error:', crmError);
-      }
-      
-      res.status(201).json(message);
+
+      // The enquiry is only a lead once Portal CRM has it. The portal is the
+      // system of record (crm_leads on portal.bluemogul.us); the local table is
+      // just the website's own copy. Direct first, gateway as fallback.
+      const crm = await recordLead(input);
+
+      res.status(201).json({ ...message, crm });
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({
