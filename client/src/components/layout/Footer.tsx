@@ -74,7 +74,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Blue Mogul on LinkedIn"
-                className="grid h-9 w-9 place-items-center rounded-md border border-white/15 text-[hsl(var(--navy-muted))] transition-colors hover:border-white/30 hover:text-[hsl(var(--navy-foreground))]"
+                className="grid h-11 w-11 place-items-center rounded-md border border-white/15 text-[hsl(var(--navy-muted))] transition-colors hover:border-white/30 hover:text-[hsl(var(--navy-foreground))]"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -83,7 +83,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Blue Mogul on Facebook"
-                className="grid h-9 w-9 place-items-center rounded-md border border-white/15 text-[hsl(var(--navy-muted))] transition-colors hover:border-white/30 hover:text-[hsl(var(--navy-foreground))]"
+                className="grid h-11 w-11 place-items-center rounded-md border border-white/15 text-[hsl(var(--navy-muted))] transition-colors hover:border-white/30 hover:text-[hsl(var(--navy-foreground))]"
               >
                 <Facebook className="h-4 w-4" />
               </a>
