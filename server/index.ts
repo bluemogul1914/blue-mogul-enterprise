@@ -48,7 +48,10 @@ const chatLimiter = rateLimit({
   message: "Too many chat requests, please slow down.",
 });
 
-app.use(apiLimiter); // Apply general rate limit to all API routes
+// Scoped to /api — a global limiter also counted HTML, JS, CSS and images
+// against the same 100-requests-per-15-minutes budget, so ordinary browsing
+// could exhaust it and return 429 on page loads.
+app.use("/api", apiLimiter);
 
 declare module "http" {
   interface IncomingMessage {
