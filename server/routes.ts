@@ -109,6 +109,24 @@ export async function registerRoutes(
     }
   });
 
+  app.delete("/api/messages/:id", async (req, res) => {
+    if (!requireBlogAuth(req, res)) return;
+
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) {
+      return res.status(400).json({ message: "Invalid message ID" });
+    }
+    try {
+      const deleted = await storage.deleteMessage(id);
+      if (!deleted) {
+        return res.status(404).json({ message: "Message not found" });
+      }
+      res.json({ message: "Message deleted", id });
+    } catch (err) {
+      return handleRouteError(res, err, "message delete");
+    }
+  });
+
   app.get(api.blog.list.path, async (_req, res) => {
     const posts = await storage.getBlogPosts();
     res.json(posts);
