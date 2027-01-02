@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import type { Server } from "http";
+import { timingSafeEqual } from "crypto";
 import rateLimit from "express-rate-limit";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
@@ -86,6 +87,20 @@ export async function registerRoutes(
   });
 
   app.post(api.blog.create.path, async (req, res) => {
+    // Publishing is an owner action. Without this gate the endpoint was open:
+    // an unauthenticated POST reached validation, so anyone who guessed the
+    // shape could publish to the live blog. Fails closed when the token is
+    // unset rather than silently allowing writes.
+    const expected = process.env.BLOG_ADMIN_TOKEN;
+    if (!expected) {
+      console.error("blog create: BLOG_ADMIN_TOKEN is not set; refusing to publish");
+      return res.status(503).json({ message: "Blog publishing is not configured" });
+    }
+    const provided = req.header("x-blog-token") ?? "";
+    if (provided.length !== expected.length || !timingSafeEqual(Buffer.from(provided), Buffer.from(expected))) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
     try {
       const input = insertBlogPostSchema.parse(req.body);
       const post = await storage.createBlogPost(input);
