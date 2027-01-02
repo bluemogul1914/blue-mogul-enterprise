@@ -97,7 +97,7 @@ export default function BlogPost() {
           <div className="mt-12 border-t border-border pt-6">
             <Link
               href="/blog"
-              className="text-[15px] font-medium text-primary underline underline-offset-2"
+              className="inline-flex min-h-11 items-center text-[15px] font-medium text-primary underline underline-offset-2"
               data-testid="link-back-to-blog"
             >
               Back to Blog

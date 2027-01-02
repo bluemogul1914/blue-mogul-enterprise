@@ -385,7 +385,7 @@ export default function PrivateCloud() {
             </p>
             <Link
               href="/contact"
-              className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-primary"
+              className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium text-primary"
             >
               Get your custom quote
               <ArrowRight className="h-3.5 w-3.5" />
@@ -570,12 +570,12 @@ export default function PrivateCloud() {
               href={demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-foreground"
+              className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground"
             >
               Try the live demo
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
-            <a href="tel:+134****5514" className="tabular text-[15px] font-medium text-foreground">
+            <a href="tel:+134****5514" className="tabular inline-flex min-h-11 items-center text-[15px] font-medium text-foreground">
               346.309.5514
             </a>
           </div>
