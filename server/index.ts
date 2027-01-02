@@ -128,6 +128,17 @@ app.use((req, res, next) => {
   const port = parseInt(process.env.PORT || "3000", 10);
   const host = process.platform === "win32" ? "localhost" : "0.0.0.0";
   
+  // Safety net. Express 4 leaves async handler rejections unhandled, and Node's
+  // default is to exit on one — which is how a single malformed request to
+  // /api/blog/:id took the whole site down. Handlers still answer their own
+  // errors; this exists so one stray rejection cannot end the process.
+  process.on("unhandledRejection", (reason) => {
+    console.error("unhandled rejection:", reason instanceof Error ? reason.stack : reason);
+  });
+  process.on("uncaughtException", (err) => {
+    console.error("uncaught exception:", err instanceof Error ? err.stack : err);
+  });
+
   httpServer.listen(
     {
       port,

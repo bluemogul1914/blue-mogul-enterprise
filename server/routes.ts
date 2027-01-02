@@ -1,10 +1,47 @@
 import type { Express } from "express";
 import type { Server } from "http";
+import { timingSafeEqual } from "crypto";
 import rateLimit from "express-rate-limit";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import { insertBlogPostSchema } from "@shared/schema";
+
+/**
+ * Blog writes are owner actions. Returns true when the request carries the
+ * configured token; otherwise answers and returns false. Fails closed when
+ * BLOG_ADMIN_TOKEN is unset rather than silently allowing writes.
+ */
+function requireBlogAuth(req: any, res: any): boolean {
+  const expected = process.env.BLOG_ADMIN_TOKEN;
+  if (!expected) {
+    console.error("blog write: BLOG_ADMIN_TOKEN is not set; refusing");
+    res.status(503).json({ message: "Blog publishing is not configured" });
+    return false;
+  }
+  const provided = req.header("x-blog-token") ?? "";
+  if (
+    provided.length !== expected.length ||
+    !timingSafeEqual(Buffer.from(provided), Buffer.from(expected))
+  ) {
+    res.status(401).json({ message: "Unauthorized" });
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Express 4 does not catch rejections from async handlers. Re-throwing from one
+ * did not produce a 500 — it killed the process, so a single malformed request
+ * took the site down. Handlers now answer 500 and log instead.
+ */
+function handleRouteError(res: any, err: unknown, context: string) {
+  const message = err instanceof Error ? err.message : String(err);
+  console.error(`${context} failed: ${message}`);
+  if (!res.headersSent) {
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
 
 // Strict rate limiter for chat endpoint
 const chatLimiter = rateLimit({
@@ -82,10 +119,26 @@ export async function registerRoutes(
     if (!post) {
       return res.status(404).json({ message: "Blog post not found" });
     }
+    // An unpublished post is a draft. Listing filtered them out but this route
+    // served them to anyone who knew or guessed the slug, so drafts were
+    // readable on the public site. Owners can still preview with the token.
+    if (!post.published) {
+      const expected = process.env.BLOG_ADMIN_TOKEN;
+      const provided = req.header("x-blog-token") ?? "";
+      const allowed =
+        Boolean(expected) &&
+        provided.length === expected!.length &&
+        timingSafeEqual(Buffer.from(provided), Buffer.from(expected!));
+      if (!allowed) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+    }
     res.json(post);
   });
 
   app.post(api.blog.create.path, async (req, res) => {
+    if (!requireBlogAuth(req, res)) return;
+
     try {
       const input = insertBlogPostSchema.parse(req.body);
       const post = await storage.createBlogPost(input);
@@ -100,18 +153,34 @@ export async function registerRoutes(
       if (err?.code === '23505') {
         return res.status(409).json({ message: "A blog post with this slug already exists" });
       }
-      throw err;
+      return handleRouteError(res, err, "blog create");
     }
   });
 
-  app.patch("/api/blog/:id", async (req, res) => {
+  app.patch(api.blog.update.path, async (req, res) => {
+    if (!requireBlogAuth(req, res)) return;
+
     const id = parseInt(req.params.id);
     if (isNaN(id)) {
       return res.status(400).json({ message: "Invalid blog post ID" });
     }
     try {
       const partialSchema = insertBlogPostSchema.partial();
-      const input = partialSchema.parse(req.body);
+      const input = partialSchema.parse(req.body) as Record<string, unknown>;
+
+      // An empty patch used to reach the database, which has nothing to update
+      // and throws — and that throw was unhandled, so the process died and the
+      // site went down. Reject it before it gets that far.
+      if (Object.keys(input).length === 0) {
+        return res.status(400).json({ message: "No fields to update" });
+      }
+
+      // Publishing a draft stamps the moment it actually went live; the column
+      // default only covers posts created already-published.
+      if (input.published === true) {
+        input.publishedAt = new Date();
+      }
+
       const updated = await storage.updateBlogPost(id, input);
       if (!updated) {
         return res.status(404).json({ message: "Blog post not found" });
@@ -124,20 +193,26 @@ export async function registerRoutes(
           field: err.errors[0].path.join('.'),
         });
       }
-      throw err;
+      return handleRouteError(res, err, "blog update");
     }
   });
 
-  app.delete("/api/blog/:id", async (req, res) => {
+  app.delete(api.blog.delete.path, async (req, res) => {
+    if (!requireBlogAuth(req, res)) return;
+
     const id = parseInt(req.params.id);
     if (isNaN(id)) {
       return res.status(400).json({ message: "Invalid blog post ID" });
     }
-    const deleted = await storage.deleteBlogPost(id);
-    if (!deleted) {
-      return res.status(404).json({ message: "Blog post not found" });
+    try {
+      const deleted = await storage.deleteBlogPost(id);
+      if (!deleted) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+      res.json({ message: "Blog post deleted" });
+    } catch (err) {
+      return handleRouteError(res, err, "blog delete");
     }
-    res.json({ message: "Blog post deleted" });
   });
 
   app.post("/api/chat", chatLimiter, async (req, res) => {
