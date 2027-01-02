@@ -36,14 +36,26 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
-    // Dev preview has no backend of its own. Proxy only the blog reads so the
-    // preview shows real posts; everything else (chat, lead intake) stays local
-    // rather than quietly writing to production.
+    // Dev preview has no backend of its own. Proxy the API routes the UI needs
+    // so the preview behaves like production: the blog reads, plus the contact
+    // form and chat. Everything else stays local.
+    // Note: submissions from the preview write real rows to production.
     proxy: {
       "/api/blog": {
         target: "https://bluemogul.us",
         changeOrigin: true,
         secure: true,
+      },
+      "/api/messages": {
+        target: "https://bluemogul.us",
+        changeOrigin: true,
+        secure: true,
+      },
+      "/api/chat": {
+        target: "https://bluemogul.us",
+        changeOrigin: true,
+        secure: true,
+        timeout: 120000,
       },
     },
   },
