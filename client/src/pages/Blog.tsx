@@ -53,8 +53,20 @@ export default function Blog() {
               >
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group grid gap-2 py-7 md:grid-cols-[1fr_auto] md:items-baseline md:gap-10"
+                  className="group grid gap-4 py-7 md:grid-cols-[160px_1fr_auto] md:items-start md:gap-8"
                 >
+                  {post.coverImage ? (
+                    <img
+                      src={post.coverImage}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      className="aspect-[16/10] w-full rounded-md border border-border object-cover md:w-40"
+                      data-testid={`img-blog-cover-${post.id}`}
+                    />
+                  ) : (
+                    <div className="hidden aspect-[16/10] w-40 rounded-md border border-border bg-surface md:block" />
+                  )}
                   <div>
                     <h2
                       className="text-[17px] font-semibold text-foreground transition-colors group-hover:text-primary"
@@ -62,7 +74,7 @@ export default function Blog() {
                     >
                       {post.title}
                     </h2>
-                    <p className="mt-2 line-clamp-2 max-w-[62ch] text-[15px] leading-[1.65] text-muted-foreground md:line-clamp-1">
+                    <p className="mt-2 line-clamp-2 max-w-[62ch] text-[15px] leading-[1.65] text-muted-foreground md:line-clamp-2">
                       {post.excerpt}
                     </p>
                   </div>

@@ -36,5 +36,15 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
+    // Dev preview has no backend of its own. Proxy only the blog reads so the
+    // preview shows real posts; everything else (chat, lead intake) stays local
+    // rather than quietly writing to production.
+    proxy: {
+      "/api/blog": {
+        target: "https://bluemogul.us",
+        changeOrigin: true,
+        secure: true,
+      },
+    },
   },
 });
