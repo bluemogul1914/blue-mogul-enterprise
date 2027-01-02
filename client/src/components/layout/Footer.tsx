@@ -34,7 +34,7 @@ export function Footer() {
   return (
     <footer className="bg-[hsl(var(--navy))] text-[hsl(var(--navy-foreground))]">
       <div className="container-padding py-10 lg:py-12">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_repeat(3,1fr)]">
+        <div className="grid gap-8 md:grid-cols-[1.5fr_repeat(3,1fr)] md:gap-10">
 
           <div>
             <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Blue Mogul Enterprise — home">
@@ -90,6 +90,9 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Two-up on a phone so 17 links at 44px do not stack into a 750px
+              column; md:contents puts them back as direct grid children. */}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:contents">
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
               <h2 className="text-[13px] font-medium text-[hsl(var(--navy-foreground))]">
@@ -121,6 +124,7 @@ export function Footer() {
               </ul>
             </nav>
           ))}
+          </div>
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-[hsl(var(--navy-muted))] sm:flex-row sm:items-center sm:justify-between">
