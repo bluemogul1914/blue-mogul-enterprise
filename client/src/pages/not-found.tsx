@@ -17,7 +17,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/contact"
-            className="text-[15px] font-medium text-[hsl(var(--navy-foreground))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+            className="inline-flex min-h-6 items-center text-[15px] font-medium text-[hsl(var(--navy-foreground))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
           >
             Contact us
           </Link>

@@ -66,7 +66,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="-mr-2 p-2 text-foreground md:hidden"
+          className="-mr-2 grid h-11 w-11 place-items-center text-foreground md:hidden"
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-label={isOpen ? "Close menu" : "Open menu"}

@@ -90,7 +90,7 @@ export default function Home() {
                 </Link>
                 <Link
                   href="/services"
-                  className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
+                  className="group inline-flex min-h-6 items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
                 >
                   See what we run
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -132,7 +132,7 @@ export default function Home() {
               </ul>
               <Link
                 href="/services"
-                className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[hsl(var(--link-on-dark))]"
+                className="mt-4 inline-flex min-h-6 items-center gap-1.5 text-[14px] font-medium text-[hsl(var(--link-on-dark))]"
               >
                 Compare what is covered
                 <ArrowRight className="h-3.5 w-3.5" />
