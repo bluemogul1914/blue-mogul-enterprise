@@ -82,7 +82,9 @@ export default function BlogPost() {
             <img
               src={post.coverImage}
               alt={post.title}
-              className="mt-8 w-full rounded-md border border-border"
+              loading="eager"
+              className="mt-8 aspect-[16/9] max-h-[380px] w-full rounded-md border border-border object-cover"
+              data-testid="blog-post-cover"
             />
           )}
 
