@@ -90,7 +90,7 @@ export default function Home() {
                 </Link>
                 <Link
                   href="/services"
-                  className="group inline-flex min-h-6 items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
+                  className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
                 >
                   See what we run
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -132,7 +132,7 @@ export default function Home() {
               </ul>
               <Link
                 href="/services"
-                className="mt-4 inline-flex min-h-6 items-center gap-1.5 text-[14px] font-medium text-[hsl(var(--link-on-dark))]"
+                className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium text-[hsl(var(--link-on-dark))]"
               >
                 Compare what is covered
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -164,7 +164,7 @@ export default function Home() {
               </p>
               <Link
                 href={service.href}
-                className="inline-flex min-h-6 items-center gap-1 text-[14px] font-medium text-primary md:justify-self-end"
+                className="inline-flex min-h-11 items-center gap-1 text-[14px] font-medium text-primary md:justify-self-end"
               >
                 Details
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -275,7 +275,7 @@ export default function Home() {
             </Link>
             <a
               href="tel:+13463095514"
-              className="tabular inline-flex min-h-6 items-center text-[15px] font-medium text-primary-foreground"
+              className="tabular inline-flex min-h-11 items-center text-[15px] font-medium text-primary-foreground"
             >
               Or call 346.309.5514
             </a>

@@ -165,7 +165,7 @@ export default function About() {
             </Link>
             <Link
               href="/services"
-              className="group inline-flex min-h-6 items-center gap-1.5 text-[15px] font-medium text-foreground"
+              className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-foreground"
             >
               See what we run
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

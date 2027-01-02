@@ -40,7 +40,7 @@ export default function ClientPortal() {
           <Link
             href="/contact"
             data-testid="button-contact-support"
-            className="group inline-flex min-h-6 items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
+            className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
           >
             Ask us first
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
