@@ -50,6 +50,7 @@ export default function About() {
   return (
     <>
       <PageHeader
+        image="/images/houston-skyline.jpg"
         title="About Blue Mogul"
         intro="A veteran-owned managed service provider dedicated to empowering businesses with reliable, secure, and innovative technology solutions."
       />

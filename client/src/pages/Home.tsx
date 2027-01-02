@@ -51,8 +51,16 @@ const clients = [
 export default function Home() {
   return (
     <>
-      {/* Hero — navy band, as on the live site */}
-      <section className="bg-[hsl(var(--navy))] text-[hsl(var(--navy-foreground))]">
+      {/* Hero — navy band with the Houston skyline behind it */}
+      <section className="relative isolate overflow-hidden bg-[hsl(var(--navy))] text-[hsl(var(--navy-foreground))]">
+        <img
+          src="/images/houston-skyline.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+        />
+        {/* Denser on the left where the copy sits, so body text stays past AA. */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[hsl(var(--navy))] via-[hsl(var(--navy))]/92 to-[hsl(var(--navy))]/80" />
         <div className="container-padding pt-[68px]">
           <div className="grid gap-12 py-14 lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-16 lg:py-20">
 

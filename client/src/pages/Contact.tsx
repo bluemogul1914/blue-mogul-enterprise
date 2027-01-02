@@ -54,6 +54,7 @@ export default function Contact() {
   return (
     <>
       <PageHeader
+        image="/images/data-centre.jpg"
         title="Contact"
         intro="Tell us what is going on and we will tell you what we would do about it. Veteran-owned, Houston-based, and old-fashioned about answering the phone."
       />

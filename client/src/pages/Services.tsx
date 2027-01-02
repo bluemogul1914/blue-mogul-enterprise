@@ -49,6 +49,7 @@ export default function Services() {
   return (
     <>
       <PageHeader
+        image="/images/fibre-optic.jpg"
         title="Services"
         intro="IT, security, connectivity and voice for business and dealer clients across Texas, Louisiana and North Carolina. Everything below is delivered by the same team that answers the phone."
       />

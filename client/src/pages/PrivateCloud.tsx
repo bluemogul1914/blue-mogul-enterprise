@@ -226,6 +226,7 @@ export default function PrivateCloud() {
   return (
     <>
       <PageHeader
+        image="/images/data-centre.jpg"
         title="Take control of your business data"
         intro="Professional Nextcloud hosting from Houston's veteran-owned MSP. No per-user fees. Complete data privacy. Enterprise infrastructure."
       >
