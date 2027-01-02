@@ -156,19 +156,23 @@ export default function Home() {
           {services.map((service) => (
             <div
               key={service.name}
-              className="grid gap-2 border-b border-border py-6 md:grid-cols-[200px_1fr_auto] md:items-baseline md:gap-8"
+              className="grid gap-2 border-b border-border py-6 md:grid-cols-[200px_1fr] md:items-baseline md:gap-8"
             >
               <h3 className="text-[17px] font-semibold text-foreground">{service.name}</h3>
-              <p className="max-w-[62ch] text-[15px] leading-[1.6] text-muted-foreground">
-                {service.detail}
-              </p>
-              <Link
-                href={service.href}
-                className="inline-flex min-h-11 items-center gap-1 text-[14px] font-medium text-primary md:justify-self-end"
-              >
-                Details
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              {/* The link sits right after the copy rather than pinned to the far
+                  edge, which left a dead gap on wide screens. */}
+              <div className="space-y-1 md:flex md:flex-wrap md:items-baseline md:gap-x-6 md:space-y-0">
+                <p className="max-w-[62ch] text-[15px] leading-[1.6] text-muted-foreground">
+                  {service.detail}
+                </p>
+                <Link
+                  href={service.href}
+                  className="inline-flex min-h-11 items-center gap-1 text-[14px] font-medium text-primary"
+                >
+                  Details
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
           ))}
         </div>

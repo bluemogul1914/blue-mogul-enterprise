@@ -96,7 +96,7 @@ export default function Privacy() {
                 </p>
               )}
               {section.items && (
-                <ul className="mt-1 list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-muted-foreground">
+                <ul className="mt-1 max-w-[72ch] list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-muted-foreground">
                   {section.items.map((item) => (
                     <li key={item.label}>
                       <span className="font-medium text-foreground">{item.label}:</span>{" "}
