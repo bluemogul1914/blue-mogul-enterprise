@@ -29,10 +29,13 @@ app.use(helmet({
   },
 }));
 
-// Rate limiting: General API protection
+// Rate limiting: general API protection. Reads count here too — the blog and
+// the post list are fetched on every page view — so the ceiling has to allow
+// ordinary browsing. 100/15min was low enough that a handful of page loads plus
+// any testing exhausted the bucket and the contact form answered 429.
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per window
+  max: 300, // limit each IP to 300 requests per window
   statusCode: 429,
   message: "Too many requests, please try again later.",
 });
