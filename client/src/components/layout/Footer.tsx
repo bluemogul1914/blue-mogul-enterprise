@@ -55,13 +55,13 @@ export function Footer() {
             <div className="mt-5 space-y-1.5 text-[14px]">
               <a
                 href="tel:+13463095514"
-                className="tabular block text-[hsl(var(--navy-foreground))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+                className="tabular flex min-h-6 items-center text-[hsl(var(--navy-foreground))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
               >
                 346.309.5514
               </a>
               <a
                 href="mailto:contact@bluemogul.biz"
-                className="block text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+                className="flex min-h-6 items-center text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
               >
                 contact@bluemogul.biz
               </a>
@@ -100,7 +100,7 @@ export function Footer() {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+                      className="inline-flex min-h-6 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
                     >
                       {link.name}
                     </Link>
@@ -112,7 +112,7 @@ export function Footer() {
                       href="https://go.mypartner.io/business-financing/?ref=0014x000018k8VEAAY"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+                      className="inline-flex min-h-6 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
                     >
                       Financing
                     </a>
