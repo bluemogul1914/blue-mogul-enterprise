@@ -78,7 +78,7 @@ export default function Contact() {
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="tabular inline-flex min-h-6 items-center transition-colors hover:text-primary"
+                        className="tabular inline-flex min-h-11 items-center transition-colors hover:text-primary"
                         {...(item.href.startsWith("http")
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}

@@ -115,10 +115,10 @@ export default function Terms() {
               Texas
             </p>
             <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
-              <Link href="/privacy" className="inline-flex min-h-6 items-center text-primary hover:underline">
+              <Link href="/privacy" className="inline-flex min-h-11 items-center text-primary hover:underline">
                 Privacy Policy
               </Link>
-              <Link href="/gdpr" className="inline-flex min-h-6 items-center text-primary hover:underline">
+              <Link href="/gdpr" className="inline-flex min-h-11 items-center text-primary hover:underline">
                 GDPR
               </Link>
             </div>

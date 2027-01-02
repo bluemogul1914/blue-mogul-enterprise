@@ -37,7 +37,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.5fr_repeat(3,1fr)]">
 
           <div>
-            <Link href="/" className="flex items-center gap-2.5" aria-label="Blue Mogul Enterprise — home">
+            <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Blue Mogul Enterprise — home">
               <span className="grid h-7 w-7 place-items-center rounded-[5px] bg-primary">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                   <path d="M6 4h6.2a4 4 0 0 1 0 8H6z" fill="#fff" />
@@ -55,13 +55,13 @@ export function Footer() {
             <div className="mt-5 space-y-1.5 text-[14px]">
               <a
                 href="tel:+13463095514"
-                className="tabular flex min-h-6 items-center text-[hsl(var(--navy-foreground))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+                className="tabular flex min-h-11 items-center text-[hsl(var(--navy-foreground))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
               >
                 346.309.5514
               </a>
               <a
                 href="mailto:contact@bluemogul.biz"
-                className="flex min-h-6 items-center text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+                className="flex min-h-11 items-center text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
               >
                 contact@bluemogul.biz
               </a>
@@ -100,7 +100,7 @@ export function Footer() {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-6 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+                      className="inline-flex min-h-11 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
                     >
                       {link.name}
                     </Link>
@@ -112,7 +112,7 @@ export function Footer() {
                       href="https://go.mypartner.io/business-financing/?ref=0014x000018k8VEAAY"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-6 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+                      className="inline-flex min-h-11 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
                     >
                       Financing
                     </a>

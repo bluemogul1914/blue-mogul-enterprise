@@ -19,7 +19,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
       <div className="container-padding flex h-[68px] items-center justify-between">
 
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Blue Mogul Enterprise — home">
+        <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Blue Mogul Enterprise — home">
           <span className="grid h-7 w-7 place-items-center rounded-[5px] bg-primary">
             <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
               <path d="M6 4h6.2a4 4 0 0 1 0 8H6z" fill="#fff" />
@@ -38,7 +38,7 @@ export function Navbar() {
               href={item.href}
               aria-current={location === item.href ? "page" : undefined}
               className={cn(
-                "text-[14px] transition-colors",
+                "inline-flex min-h-11 items-center text-[14px] transition-colors",
                 location === item.href
                   ? "font-medium text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -52,13 +52,13 @@ export function Navbar() {
         <div className="hidden items-center gap-5 md:flex">
           <Link
             href="/client-portal"
-            className="text-[14px] text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center text-[14px] text-muted-foreground transition-colors hover:text-foreground"
           >
             Client portal
           </Link>
           <Link
             href="/contact"
-            className="rounded-md bg-primary px-4 py-2.5 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-[hsl(var(--primary-hover))]"
+            className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 py-2.5 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-[hsl(var(--primary-hover))]"
           >
             Book an assessment
           </Link>
