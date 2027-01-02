@@ -33,7 +33,7 @@ const columns = [
 export function Footer() {
   return (
     <footer className="bg-[hsl(var(--navy))] text-[hsl(var(--navy-foreground))]">
-      <div className="container-padding py-12 lg:py-14">
+      <div className="container-padding py-10 lg:py-12">
         <div className="grid gap-10 md:grid-cols-[1.5fr_repeat(3,1fr)]">
 
           <div>
@@ -52,7 +52,7 @@ export function Footer() {
               connectivity across Texas, Louisiana and North Carolina.
             </p>
 
-            <div className="mt-5 space-y-1.5 text-[14px]">
+            <div className="mt-4 space-y-0 text-[14px]">
               <a
                 href="tel:+13463095514"
                 className="tabular flex min-h-11 items-center text-[hsl(var(--navy-foreground))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
@@ -68,7 +68,7 @@ export function Footer() {
               <p className="text-[hsl(var(--navy-muted))]">801 Travis St, Houston, TX 77002</p>
             </div>
 
-            <div className="mt-5 flex gap-2">
+            <div className="mt-4 flex gap-2">
               <a
                 href="https://linkedin.com/company/bluemogul"
                 target="_blank"
@@ -95,7 +95,7 @@ export function Footer() {
               <h2 className="text-[13px] font-medium text-[hsl(var(--navy-foreground))]">
                 {column.title}
               </h2>
-              <ul className="mt-3.5 space-y-2.5">
+              <ul className="mt-2 space-y-0">
                 {column.links.map((link) => (
                   <li key={link.name}>
                     <Link
