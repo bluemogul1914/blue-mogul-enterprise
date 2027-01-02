@@ -17,7 +17,7 @@ const services = [
   {
     name: "Connectivity",
     detail:
-      "Frontier fiber sales and installation through Blue Mogul Connect, plus voice, for single sites and multi-site dealers.",
+      "Blue Mogul Connect fiber sales and installation, plus voice, for single sites and multi-site dealers.",
     href: "/services",
   },
   {
@@ -32,7 +32,7 @@ const included = [
   { name: "Microsoft 365 & Nextcloud", state: "Included" },
   { name: "Patching & device management", state: "Included" },
   { name: "Cybersecurity monitoring", state: "24/7" },
-  { name: "Frontier fiber installation", state: "Available" },
+  { name: "Blue Mogul Connect fiber", state: "Available" },
   { name: "Blue Mogul Suite portal", state: "Always on" },
 ];
 

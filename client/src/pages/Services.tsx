@@ -31,7 +31,7 @@ const groups = [
     summary:
       "Reliable high-speed connectivity is the backbone of a modern business. Fiber, wireless and 5G options through Blue Mogul Connect.",
     capabilities: [
-      "Frontier fiber sales and install",
+      "Blue Mogul Connect fiber sales and install",
       "Global 5G connectivity",
       "Wireless backups",
       "Redundant networks",

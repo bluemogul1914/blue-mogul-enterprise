@@ -8,11 +8,11 @@ web
 
 ## Users
 
-Houston-area small and mid-size businesses (roughly 10–100 seats) that need managed IT, security, and connectivity from a provider they can hold accountable. Secondary audiences confirmed by site copy and testimonials: multi-site dealers, and small offices/residential customers buying Frontier fiber through Blue Mogul Connect. *(Inferred — the owner did not answer the interview question; derived from existing site copy, service pages, and three named testimonials.)*
+Houston-area small and mid-size businesses (roughly 10–100 seats) that need managed IT, security, and connectivity from a provider they can hold accountable. Secondary audiences confirmed by site copy and testimonials: multi-site dealers, and small offices/residential customers buying Blue Mogul Connect fiber. *(Inferred — the owner did not answer the interview question; derived from existing site copy, service pages, and three named testimonials.)*
 
 ## Product Purpose
 
-Blue Mogul Enterprise sells and operates managed IT and cloud services: managed IT (Microsoft 365, Nextcloud, patching, DaaS, cloud infrastructure), cybersecurity, Frontier fiber sales and installation via Connect, private cloud hosting, and the Blue Mogul Suite client portal for tickets, projects, and billing. The site exists to convert qualified operators into booked conversations, and to let existing clients reach support and their portal quickly.
+Blue Mogul Enterprise sells and operates managed IT and cloud services: managed IT (Microsoft 365, Nextcloud, patching, DaaS, cloud infrastructure), cybersecurity, Blue Mogul Connect fiber sales and installation, private cloud hosting, and the Blue Mogul Suite client portal for tickets, projects, and billing. The site exists to convert qualified operators into booked conversations, and to let existing clients reach support and their portal quickly.
 
 ## Positioning
 
@@ -20,7 +20,7 @@ A veteran-owned operator that delivers connectivity, private cloud, and managed 
 
 ## Operating Context
 
-Buyers arrive from referrals, local search, and Frontier fiber interest. They compare against national MSPs and local break-fix shops. Existing clients arrive to open tickets, check project status, or reach a human fast. Sales conversations are human-led; the site's chat routes visitors to either technical support or sales and pricing, and leads land in the Blue Mogul Suite CRM.
+Buyers arrive from referrals, local search, and fiber interest. They compare against national MSPs and local break-fix shops. Existing clients arrive to open tickets, check project status, or reach a human fast. Sales conversations are human-led; the site's chat routes visitors to either technical support or sales and pricing, and leads land in the Blue Mogul Suite CRM.
 
 ## Capabilities and Constraints
 

@@ -11,7 +11,7 @@ const sections = [
     items: [
       { label: "Contact & Account Info", text: "Name, email, phone number, company name, billing information when you contact us, request demos, or create an account." },
       { label: "Automatically Collected", text: "IP address, browser type, operating system, pages viewed, and device identifiers when you visit our websites." },
-      { label: "Third-Party Sources", text: "Information from partners including Frontier Communications, TravelSim/BICS, Voip.ms, Vultr, Stripe, and others." },
+      { label: "Third-Party Sources", text: "Information from partners including wholesale connectivity carriers, TravelSim/BICS, Voip.ms, Vultr, Stripe, and others." },
     ],
   },
   {
@@ -30,7 +30,7 @@ const sections = [
   },
   {
     title: "5. Information Sharing",
-    content: "We do not sell your personal information. We share data only with trusted service providers (Frontier, Voip.ms, Vultr, Stripe, n8n, ITFlow) who are bound by confidentiality agreements, and as required by law.",
+    content: "We do not sell your personal information. We share data only with trusted service providers (wholesale connectivity carriers, Voip.ms, Vultr, Stripe, n8n, ITFlow) who are bound by confidentiality agreements, and as required by law.",
   },
   {
     title: "6. Cookies",
