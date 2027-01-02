@@ -29,10 +29,13 @@ app.use(helmet({
   },
 }));
 
-// Rate limiting: General API protection
+// Rate limiting: general API protection. Reads count here too — the blog and
+// the post list are fetched on every page view — so the ceiling has to allow
+// ordinary browsing. 100/15min was low enough that a handful of page loads plus
+// any testing exhausted the bucket and the contact form answered 429.
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per window
+  max: 300, // limit each IP to 300 requests per window
   statusCode: 429,
   message: "Too many requests, please try again later.",
 });
@@ -128,6 +131,17 @@ app.use((req, res, next) => {
   const port = parseInt(process.env.PORT || "3000", 10);
   const host = process.platform === "win32" ? "localhost" : "0.0.0.0";
   
+  // Safety net. Express 4 leaves async handler rejections unhandled, and Node's
+  // default is to exit on one — which is how a single malformed request to
+  // /api/blog/:id took the whole site down. Handlers still answer their own
+  // errors; this exists so one stray rejection cannot end the process.
+  process.on("unhandledRejection", (reason) => {
+    console.error("unhandled rejection:", reason instanceof Error ? reason.stack : reason);
+  });
+  process.on("uncaughtException", (err) => {
+    console.error("uncaught exception:", err instanceof Error ? err.stack : err);
+  });
+
   httpServer.listen(
     {
       port,

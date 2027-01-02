@@ -4,6 +4,7 @@ import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   createMessage(message: InsertMessage): Promise<Message>;
+  deleteMessage(id: number): Promise<boolean>;
   createBlogPost(post: InsertBlogPost): Promise<BlogPost>;
   getBlogPosts(): Promise<BlogPost[]>;
   getBlogPostBySlug(slug: string): Promise<BlogPost | undefined>;
@@ -19,6 +20,12 @@ export class DatabaseStorage implements IStorage {
       .values(insertMessage)
       .returning();
     return message;
+  }
+
+  async deleteMessage(id: number): Promise<boolean> {
+    const db = getDb();
+    const deleted = await db.delete(messages).where(eq(messages.id, id)).returning({ id: messages.id });
+    return deleted.length > 0;
   }
 
   async createBlogPost(post: InsertBlogPost): Promise<BlogPost> {
