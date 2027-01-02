@@ -1,112 +1,88 @@
-import { motion } from "framer-motion";
-import { ExternalLink, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 
-const portal = {
-  title: "Client Portal",
-  description: "Your all-in-one hub for managing your Blue Mogul services. Access network management, monitor your broadband connection, manage your account, view invoices, and submit support tickets.",
-  url: "https://portal.bluemogul.us",
-  icon: Users,
-  features: ["Network Status & Monitoring", "Usage Statistics", "Account Management", "Billing & Invoices", "Support Tickets", "Service Dashboard"]
-};
+// Existing destination — do not change.
+const PORTAL_URL = "https://portal.bluemogul.us";
+
+const portalSections = [
+  {
+    name: "Tickets",
+    detail: "Who picked it up, what was done, and what is left.",
+  },
+  {
+    name: "Projects",
+    detail: "Installs and migrations, with the dates that actually held.",
+  },
+  {
+    name: "Billing",
+    detail: "Invoices and service history in one place.",
+  },
+];
 
 export default function ClientPortal() {
   return (
-    <div className="bg-white min-h-screen">
-      {/* Hero Header */}
-      <section className="bg-primary pt-32 pb-16">
-        <div className="container-padding text-center text-white">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold font-display mb-4 text-white"
+    <div className="bg-background">
+      <PageHeader
+        title="Your account, in one portal."
+        intro="The Blue Mogul Suite portal holds your tickets, projects and billing. It is the same record our team works from, so what you see is what we see."
+      >
+        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a
+            href={PORTAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="button-portal-access"
+            className="rounded-md bg-white px-6 py-3.5 text-[15px] font-medium text-[hsl(var(--navy))] transition-colors hover:bg-[hsl(var(--link-on-dark))]"
           >
-            Client Portal
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-blue-100 max-w-2xl mx-auto"
+            Open the portal
+          </a>
+          <Link
+            href="/contact"
+            data-testid="button-contact-support"
+            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
           >
-            Access your accounts, manage services, and get support through our dedicated client portals.
-          </motion.p>
+            Ask us first
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
-      </section>
+      </PageHeader>
 
-      {/* Portal Cards Section */}
-      <section className="py-20">
-        <div className="container-padding">
-          <SectionHeading 
-            title="Access Your Portal" 
-            subtitle="Manage all your Blue Mogul services from one convenient location."
-          />
-          
-          <div className="mt-12 max-w-2xl mx-auto">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+      {/* What is inside */}
+      <section className="container-padding py-12 lg:py-14">
+        <h2 className="max-w-[26ch] text-[1.5rem] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[1.75rem]">
+          Inside the portal
+        </h2>
+
+        <div className="mt-8 border-t border-border">
+          {portalSections.map((section) => (
+            <div
+              key={section.name}
+              className="grid gap-2 border-b border-border py-6 md:grid-cols-[200px_1fr] md:items-baseline md:gap-8"
             >
-              <Card className="hover:shadow-xl transition-shadow">
-                <CardContent className="p-8">
-                  <div className="flex justify-center mb-6">
-                    <div className="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center">
-                      <portal.icon className="w-8 h-8 text-primary" />
-                    </div>
-                  </div>
-                  
-                  <h3 className="text-2xl font-bold text-slate-900 mb-3 text-center">{portal.title}</h3>
-                  <p className="text-slate-600 mb-6">{portal.description}</p>
-                  
-                  <div className="grid sm:grid-cols-2 gap-2 mb-8">
-                    {portal.features.map((feature) => (
-                      <div key={feature} className="flex items-center gap-2 text-slate-600">
-                        <div className="w-1.5 h-1.5 bg-primary rounded-full" />
-                        {feature}
-                      </div>
-                    ))}
-                  </div>
-                  
-                  <a 
-                    href={portal.url} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                  >
-                    <Button className="w-full h-12" size="lg" data-testid="button-portal-access">
-                      Access Portal
-                      <ExternalLink className="ml-2 h-5 w-5" />
-                    </Button>
-                  </a>
-                </CardContent>
-              </Card>
-            </motion.div>
-          </div>
+              <h3 className="text-[17px] font-semibold text-foreground">{section.name}</h3>
+              <p className="max-w-[62ch] text-[15px] leading-[1.65] text-muted-foreground">
+                {section.detail}
+              </p>
+            </div>
+          ))}
         </div>
-      </section>
 
-      {/* Help Section */}
-      <section className="py-16 bg-slate-50">
-        <div className="container-padding text-center">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">Need Help?</h2>
-          <p className="text-slate-600 mb-6 max-w-xl mx-auto">
-            If you're having trouble accessing your portal or need assistance with your account, our support team is here to help.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact">
-              <Button variant="outline" size="lg" className="h-12 px-8" data-testid="button-contact-support">
-                Contact Support
-              </Button>
-            </a>
-            <a href="tel:+13463095514">
-              <Button size="lg" className="h-12 px-8" data-testid="button-call-now">
-                Call 346.309.5514
-              </Button>
-            </a>
-          </div>
-        </div>
+        <p className="mt-8 max-w-[58ch] text-[14px] leading-[1.6] text-muted-foreground">
+          If the portal link does not work, call{" "}
+          <a
+            href="tel:+13463095514"
+            data-testid="button-call-now"
+            className="tabular font-medium text-foreground underline decoration-border underline-offset-[3px]"
+          >
+            346.309.5514
+          </a>{" "}
+          or use the chat — technical support, or sales and pricing. You can also{" "}
+          <Link href="/contact" className="font-medium text-primary">
+            send us a message
+          </Link>
+          .
+        </p>
       </section>
     </div>
   );

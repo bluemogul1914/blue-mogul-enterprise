@@ -1,6 +1,5 @@
-import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Shield } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 const sections = [
   {
@@ -70,53 +69,57 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <div className="bg-white min-h-screen">
-      <section className="bg-primary pt-32 pb-16">
-        <div className="container-padding text-center text-white">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex justify-center mb-4">
-            <Shield className="w-10 h-10 text-blue-200" />
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-5xl font-bold font-display mb-4 text-white">
-            Privacy Policy
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-blue-200 text-sm">
-            Effective Date: March 15, 2026 &nbsp;·&nbsp; Version 1.0
-          </motion.p>
-        </div>
-      </section>
+    <div>
+      <PageHeader
+        title="Privacy Policy"
+        intro="How Blue Mogul Enterprise, LLC collects, uses and shares personal data, and the rights you have over it."
+      >
+        <p className="tabular mt-6 text-[13px] text-[hsl(var(--navy-muted))]">
+          Effective Date: March 15, 2026 · Version 1.0
+        </p>
+      </PageHeader>
 
-      <section className="py-16">
-        <div className="max-w-3xl mx-auto px-6">
-          <div className="space-y-10">
-            {sections.map((section, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.04 }}
+      <section className="container-padding">
+        <div className="max-w-[68ch] py-12 lg:py-14">
+          {sections.map((section, i) => (
+            <div key={section.title}>
+              <h2
+                className={`mb-3 text-[1.15rem] font-semibold text-foreground ${
+                  i === 0 ? "" : "mt-10"
+                }`}
               >
-                <h2 className="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">{section.title}</h2>
-                {section.content && <p className="text-slate-600 leading-relaxed">{section.content}</p>}
-                {section.items && (
-                  <ul className="space-y-2 mt-2">
-                    {section.items.map((item, j) => (
-                      <li key={j} className="flex gap-2 text-slate-600">
-                        <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
-                        <span><strong className="text-slate-800">{item.label}:</strong> {item.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </motion.div>
-            ))}
-          </div>
+                {section.title}
+              </h2>
+              {section.content && (
+                <p className="max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">
+                  {section.content}
+                </p>
+              )}
+              {section.items && (
+                <ul className="mt-1 list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-muted-foreground">
+                  {section.items.map((item) => (
+                    <li key={item.label}>
+                      <span className="font-medium text-foreground">{item.label}:</span>{" "}
+                      {item.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
 
-          <div className="mt-12 pt-8 border-t border-slate-200 text-center text-sm text-slate-500 space-y-1">
-            <p>© 2026 Blue Mogul Enterprise, LLC. All rights reserved. | Veteran-Owned | Houston, Texas</p>
-            <div className="flex justify-center gap-4 mt-2">
-              <Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>
-              <Link href="/gdpr" className="hover:text-primary transition-colors">GDPR</Link>
+          <div className="mt-14 border-t border-border pt-6">
+            <p className="text-[13px] text-muted-foreground">
+              © 2026 Blue Mogul Enterprise, LLC. All rights reserved. | Veteran-Owned | Houston,
+              Texas
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
+              <Link href="/terms" className="text-primary hover:underline">
+                Terms of Service
+              </Link>
+              <Link href="/gdpr" className="text-primary hover:underline">
+                GDPR
+              </Link>
             </div>
           </div>
         </div>

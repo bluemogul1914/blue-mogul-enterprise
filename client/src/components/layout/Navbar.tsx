@@ -1,110 +1,115 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, Shield } from "lucide-react";
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const navigation = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
+  { name: "Private cloud", href: "/private-cloud" },
+  { name: "About", href: "/about" },
   { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <nav
-      className={cn(
-        "fixed w-full z-50 transition-all duration-300",
-        scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-md border-b border-gray-100 py-3"
-          : "bg-transparent py-5"
-      )}
-    >
-      <div className="container-padding flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="p-2 bg-primary rounded-lg text-white group-hover:bg-blue-700 transition-colors">
-            <Shield className="h-6 w-6" />
-          </div>
-          <span className={cn(
-            "text-xl font-display font-bold tracking-tight",
-            scrolled ? "text-slate-900" : "text-slate-900 lg:text-slate-900"
-          )}>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+      <div className="container-padding flex h-[68px] items-center justify-between">
+
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Blue Mogul Enterprise — home">
+          <span className="grid h-7 w-7 place-items-center rounded-[5px] bg-primary">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+              <path d="M6 4h6.2a4 4 0 0 1 0 8H6z" fill="#fff" />
+              <path d="M6 12h7a4 4 0 0 1 0 8H6z" fill="#fff" opacity=".72" />
+            </svg>
+          </span>
+          <span className="text-[15px] font-semibold tracking-[-0.01em] text-foreground">
             Blue Mogul
           </span>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
           {navigation.map((item) => (
             <Link
-              key={item.name}
+              key={item.href}
               href={item.href}
+              aria-current={location === item.href ? "page" : undefined}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
+                "text-[14px] transition-colors",
                 location === item.href
-                  ? "text-primary font-semibold"
-                  : "text-slate-600"
+                  ? "font-medium text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {item.name}
             </Link>
           ))}
-          <Link href="/client-portal">
-            <Button className="font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/30">
-              Client Portal
-            </Button>
+        </nav>
+
+        <div className="hidden items-center gap-5 md:flex">
+          <Link
+            href="/client-portal"
+            className="text-[14px] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Client portal
+          </Link>
+          <Link
+            href="/contact"
+            className="rounded-md bg-primary px-4 py-2.5 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-[hsl(var(--primary-hover))]"
+          >
+            Book an assessment
           </Link>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 text-slate-600 hover:text-primary transition-colors"
+          type="button"
+          className="-mr-2 p-2 text-foreground md:hidden"
           onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
         >
-          {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-full left-0 w-full bg-white border-b border-gray-100 shadow-xl md:hidden animate-in slide-in-from-top-5">
-          <div className="flex flex-col p-4 space-y-4">
+        <div className="border-t border-border bg-background md:hidden">
+          <nav className="container-padding flex flex-col py-2" aria-label="Mobile">
             {navigation.map((item) => (
               <Link
-                key={item.name}
+                key={item.href}
                 href={item.href}
-                className={cn(
-                  "px-4 py-2 rounded-md text-sm font-medium transition-colors hover:bg-slate-50",
-                  location === item.href
-                    ? "text-primary bg-primary/5"
-                    : "text-slate-600"
-                )}
                 onClick={() => setIsOpen(false)}
+                className={cn(
+                  "border-b border-border py-3.5 text-[15px]",
+                  location === item.href
+                    ? "font-medium text-foreground"
+                    : "text-muted-foreground"
+                )}
               >
                 {item.name}
               </Link>
             ))}
-            <Link href="/client-portal" onClick={() => setIsOpen(false)}>
-              <Button className="w-full">Client Portal</Button>
+            <Link
+              href="/client-portal"
+              onClick={() => setIsOpen(false)}
+              className="border-b border-border py-3.5 text-[15px] text-muted-foreground"
+            >
+              Client portal
             </Link>
-          </div>
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="mt-4 mb-2 rounded-md bg-primary py-3 text-center text-[15px] font-medium text-primary-foreground"
+            >
+              Book an assessment
+            </Link>
+          </nav>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

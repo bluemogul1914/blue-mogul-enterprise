@@ -1,21 +1,28 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
+    <div className="pb-24 lg:pb-32">
+      <PageHeader
+        title="404"
+        intro="This page does not exist, or it has moved. Start from the homepage, or get in touch if you were looking for something specific."
+      >
+        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <Link
+            href="/"
+            className="rounded-md bg-white px-6 py-3.5 text-[15px] font-medium text-[hsl(var(--navy))] transition-colors hover:bg-[hsl(var(--link-on-dark))]"
+          >
+            Back to home
+          </Link>
+          <Link
+            href="/contact"
+            className="text-[15px] font-medium text-[hsl(var(--navy-foreground))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+          >
+            Contact us
+          </Link>
+        </div>
+      </PageHeader>
     </div>
   );
 }

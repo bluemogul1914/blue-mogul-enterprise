@@ -1,290 +1,287 @@
 import { Link } from "wouter";
-import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Shield, Globe, Server, Phone, Users, MapPin, Clock } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { ArrowRight } from "lucide-react";
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-};
+const services = [
+  {
+    name: "Managed IT",
+    detail:
+      "Microsoft 365, Nextcloud, patching and device-as-a-service. We run the day-to-day so your team does not have to.",
+    href: "/services",
+  },
+  {
+    name: "Cybersecurity",
+    detail:
+      "Layered defence, monitoring and the boring discipline that stops a bad week from becoming a bad quarter.",
+    href: "/services",
+  },
+  {
+    name: "Connectivity",
+    detail:
+      "Blue Mogul Connect fiber sales and installation, plus voice, for single sites and multi-site dealers.",
+    href: "/services",
+  },
+  {
+    name: "Private cloud",
+    detail:
+      "Your own Nextcloud environment — files, sharing and backup you control, hosted and supported by us.",
+    href: "/private-cloud",
+  },
+];
 
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2
-    }
-  }
-};
+const included = [
+  { name: "Microsoft 365 & Nextcloud", state: "Included" },
+  { name: "Patching & device management", state: "Included" },
+  { name: "Cybersecurity monitoring", state: "24/7" },
+  { name: "Blue Mogul Connect fiber", state: "Available" },
+  { name: "Blue Mogul Suite portal", state: "Always on" },
+];
+
+const facts = [
+  { label: "Coverage", value: "TX · LA · NC" },
+  { label: "Ownership", value: "Veteran-owned" },
+  { label: "Support", value: "Live portal + chat" },
+];
+
+const clients = [
+  { name: "Mahoney Elite Realty", role: "Broker" },
+  { name: "Stileto Chique", role: "Chief executive" },
+  { name: "WHF Group", role: "Chairperson" },
+];
 
 export default function Home() {
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden bg-slate-900">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          {/* server room abstract tech */}
-          <img 
-            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop" 
-            alt="Technology Background" 
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900/50" />
-        </div>
+    <>
+      {/* Hero — navy band with the Houston skyline behind it */}
+      <section className="relative isolate overflow-hidden bg-[hsl(var(--navy))] text-[hsl(var(--navy-foreground))]">
+        <img
+          src="/images/houston-skyline.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+        />
+        {/* Denser on the left where the copy sits, so body text stays past AA.
+            On narrow screens a horizontal gradient reads as flat navy, so use a
+            single lighter scrim and let the city show through. */}
+        <div className="absolute inset-0 -z-10 bg-[hsl(var(--navy))]/85 lg:hidden" />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[hsl(var(--navy))] via-[hsl(var(--navy))]/92 to-[hsl(var(--navy))]/80 lg:block" />
+        <div className="container-padding pt-[68px]">
+          <div className="grid gap-12 py-14 lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-16 lg:py-20">
 
-        <div className="container-padding relative z-10 w-full">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div 
-              initial="hidden"
-              animate="visible"
-              variants={staggerContainer}
-              className="max-w-2xl"
-            >
-              <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-blue-200 border border-primary/30 text-sm font-medium mb-6">
-                <Shield className="w-4 h-4" />
-                Veteran-Owned Managed Service Provider
-              </motion.div>
-              
-              <motion.h1 variants={fadeIn} className="text-4xl md:text-6xl font-bold text-white leading-tight mb-6 font-display">
-                Your Trusted <span className="text-blue-400">IT Partner</span> for Enterprise Growth
-              </motion.h1>
-              
-              <motion.p variants={fadeIn} className="text-xl text-slate-300 mb-8 leading-relaxed">
-                Empower your business with reliable IT solutions. We bring military precision to managed services, cybersecurity, and connectivity for SMBs and government agencies.
-              </motion.p>
-              
-              <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
-                <Link href="/services">
-                  <Button size="lg" className="text-lg h-14 px-8 shadow-xl shadow-primary/20 hover:scale-105 transition-transform">
-                    Explore Services
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
-                <Link href="/contact">
-                  <Button variant="outline" size="lg" className="text-lg h-14 px-8 bg-transparent text-white border-white/20 hover:bg-white/10 hover:text-white">
-                    Contact Us
-                  </Button>
-                </Link>
-              </motion.div>
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              className="hidden lg:block relative"
-            >
-               {/* Decorative elements or a floating dashboard image could go here */}
-               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-                 {/* dashboard analytics screen */}
-                 <img 
-                   src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
-                   alt="IT Analytics Dashboard"
-                   className="w-full h-auto object-cover"
-                 />
-                 <div className="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
-               </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+            <div>
+              <h1 className="max-w-[20ch] text-[2.4rem] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-[2.9rem] lg:text-[3.25rem]">
+                Managed IT and connectivity for Houston businesses{" "}
+                <span className="text-[hsl(var(--link-on-dark))]">
+                  that cannot afford downtime.
+                </span>
+              </h1>
 
-      {/* Stats Section */}
-      <section className="bg-primary text-white py-12">
-        <div className="container-padding">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { label: "Years IT Experience", value: "10+", icon: Clock },
-              { label: "Service Locations", value: "6", icon: MapPin },
-              { label: "Support Available", value: "24/7", icon: Users },
-              { label: "Veteran Owned", value: "100%", icon: Shield },
-            ].map((stat, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="text-center"
+              <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.6] text-[hsl(var(--navy-muted))]">
+                Blue Mogul runs IT, security, fiber and private cloud for businesses across
+                Texas, Louisiana and North Carolina. One team, one number, one portal — so
+                when something breaks you know exactly who is answering.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+                <Link
+                  href="/contact"
+                  className="rounded-md bg-white px-6 py-3.5 text-[15px] font-medium text-[hsl(var(--navy))] transition-colors hover:bg-[hsl(var(--link-on-dark))]"
+                >
+                  Book a free assessment
+                </Link>
+                <Link
+                  href="/services"
+                  className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[hsl(var(--navy-foreground))]"
+                >
+                  See what we run
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+
+              <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-3">
+                {facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt className="text-[13px] text-[hsl(var(--navy-muted))]">{fact.label}</dt>
+                    <dd className="mt-1 text-[15px] font-medium text-[hsl(var(--navy-foreground))]">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <aside className="rounded-lg border border-white/15 bg-white/[0.04] p-6 lg:p-7">
+              <h2 className="text-[13px] font-medium uppercase tracking-[0.06em] text-[hsl(var(--navy-muted))]">
+                Inside a managed plan
+              </h2>
+              <ul className="mt-3.5">
+                {included.map((item, i) => (
+                  <li
+                    key={item.name}
+                    className={`flex items-baseline justify-between gap-4 py-3 ${
+                      i > 0 ? "border-t border-white/10" : ""
+                    }`}
+                  >
+                    <span className="text-[15px] text-[hsl(var(--navy-foreground))]">
+                      {item.name}
+                    </span>
+                    <span className="shrink-0 text-[13px] text-[hsl(var(--navy-muted))]">
+                      {item.state}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/services"
+                className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[hsl(var(--link-on-dark))]"
               >
-                <stat.icon className="w-8 h-8 mx-auto mb-3 text-blue-200" />
-                <div className="text-4xl font-bold font-display mb-1">{stat.value}</div>
-                <div className="text-blue-100 font-medium">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section className="section-padding bg-slate-50">
-        <div className="container-padding">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              {/* professional team meeting */}
-              <img 
-                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2070&auto=format&fit=crop"
-                alt="Blue Mogul Team"
-                className="rounded-2xl shadow-xl"
-              />
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <SectionHeading 
-                title="Veteran-Owned Excellence in IT Services" 
-                alignment="left"
-                className="mb-8"
-              />
-              <p className="text-lg text-slate-600 mb-6 leading-relaxed">
-                Blue Mogul brings military precision and reliability to your business technology. As a veteran-owned managed service provider, we understand the importance of mission-critical systems and reliable support.
-              </p>
-              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                We specialize in delivering comprehensive IT solutions tailored to the unique needs of small and medium businesses, schools, and government agencies across Texas, Louisiana, and North Carolina.
-              </p>
-              <Link href="/about">
-                <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
-                  Learn More About Us
-                </Button>
+                Compare what is covered
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-            </motion.div>
+            </aside>
           </div>
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="section-padding">
-        <div className="container-padding">
-          <SectionHeading 
-            title="Comprehensive IT Solutions" 
-            subtitle="Designed to optimize operations, enhance security, and provide reliable connectivity."
-          />
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: "Broadband Solutions",
-                desc: "Reliable high-speed connectivity with fiber, wireless, and global 5G options to keep your business connected anywhere.",
-                icon: Globe
-              },
-              {
-                title: "Voice Solutions",
-                desc: "Modern communication systems including Cloud PBX, SIP Trunking, and traditional voice lines for clear business communications.",
-                icon: Phone
-              },
-              {
-                title: "Managed IT Services",
-                desc: "Complete IT management including Office365, Nextcloud, patching, DaaS, and cloud infrastructure support.",
-                icon: Server
-              },
-              {
-                title: "Cybersecurity",
-                desc: "Comprehensive security with audits, continuous monitoring, and endpoint protection to safeguard your valuable data.",
-                icon: Shield
-              }
-            ].map((service, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
+      {/* Services */}
+      <section className="container-padding py-12 lg:py-16">
+        <h2 className="max-w-[26ch] text-[1.6rem] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[1.9rem]">
+          What we run for you
+        </h2>
+        <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">
+          Four things, done properly. Most clients start with one and end up handing us all
+          four because the handoffs between vendors are where things break.
+        </p>
+
+        <div className="mt-8 border-t border-border">
+          {services.map((service) => (
+            <div
+              key={service.name}
+              className="grid gap-2 border-b border-border py-6 md:grid-cols-[200px_1fr_auto] md:items-baseline md:gap-8"
+            >
+              <h3 className="text-[17px] font-semibold text-foreground">{service.name}</h3>
+              <p className="max-w-[62ch] text-[15px] leading-[1.6] text-muted-foreground">
+                {service.detail}
+              </p>
+              <Link
+                href={service.href}
+                className="inline-flex items-center gap-1 text-[14px] font-medium text-primary md:justify-self-end"
               >
-                <Card className="h-full hover:shadow-xl hover:border-primary/50 transition-all duration-300 group">
-                  <CardContent className="p-6">
-                    <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                      <service.icon className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
-                    <p className="text-slate-600 leading-relaxed mb-4">{service.desc}</p>
-                    <Link href="/services" className="inline-flex items-center text-primary font-semibold hover:underline">
-                      Learn more <ArrowRight className="ml-1 w-4 h-4" />
-                    </Link>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+                Details
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Proof */}
+      <section className="border-y border-border bg-surface">
+        <div className="container-padding grid gap-10 py-12 lg:grid-cols-[1.3fr_1fr] lg:py-16">
+          <figure>
+            <blockquote className="max-w-[34ch] text-[1.35rem] font-medium leading-[1.45] tracking-[-0.015em] text-foreground sm:text-[1.5rem]">
+              “The broadband solution they implemented has dramatically improved our
+              connectivity. A reliable partner we can trust.”
+            </blockquote>
+            <figcaption className="mt-4 text-[14px] text-muted-foreground">
+              Chief executive, Stileto Chique
+            </figcaption>
+          </figure>
+
+          <div>
+            <h2 className="text-[13px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
+              Who we work with
+            </h2>
+            <ul className="mt-3">
+              {clients.map((client, i) => (
+                <li
+                  key={client.name}
+                  className={`flex items-baseline justify-between gap-4 py-3 ${
+                    i > 0 ? "border-t border-border" : ""
+                  }`}
+                >
+                  <span className="text-[15px] font-medium text-foreground">{client.name}</span>
+                  <span className="shrink-0 text-[13px] text-muted-foreground">{client.role}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="section-padding bg-slate-50">
-        <div className="container-padding">
-          <SectionHeading 
-            title="What Our Clients Say" 
-            subtitle="Trusted by businesses across Texas, Louisiana, and North Carolina."
-          />
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                quote: "Blue Mogul transformed our IT infrastructure. Their veteran-led team provided exceptional service beyond our expectations.",
-                author: "Diane Williams",
-                role: "Chairperson, WHF Group"
-              },
-              {
-                quote: "Their cybersecurity solutions gave us peace of mind. Professional, responsive, and truly invested in our success.",
-                author: "Derrick Mahoney",
-                role: "Broker, Mahoney Elite Realty"
-              },
-              {
-                quote: "The broadband solution they implemented has dramatically improved our connectivity. A reliable partner we can trust.",
-                author: "Tonya Thomas",
-                role: "CEO, Stileto Chique"
-              }
-            ].map((testimonial, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100"
-              >
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <CheckCircle2 key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-slate-700 mb-6 italic">"{testimonial.quote}"</p>
-                <div>
-                  <div className="font-bold text-slate-900">{testimonial.author}</div>
-                  <div className="text-sm text-slate-500">{testimonial.role}</div>
-                </div>
-              </motion.div>
-            ))}
+      {/* How we work */}
+      <section className="container-padding py-12 lg:py-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+          <div>
+            <h2 className="max-w-[24ch] text-[1.6rem] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground sm:text-[1.9rem]">
+              Every job is a ticket you can see
+            </h2>
+            <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.65] text-muted-foreground">
+              Nothing gets fixed off the record. Each request becomes a ticket in the Blue
+              Mogul Suite portal, with the work logged against it — whether it came from a
+              phone call, the chat widget or the contact form.
+            </p>
+            <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.65] text-muted-foreground">
+              If you are evaluating us, ask for a walkthrough of a real ticket queue. It is
+              the fastest way to tell an operator from a reseller.
+            </p>
+          </div>
+
+          <div className="rounded-lg border border-border p-6 lg:p-7">
+            <h3 className="text-[13px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
+              In the portal
+            </h3>
+            <ul className="mt-4 space-y-4">
+              <li>
+                <p className="text-[15px] font-medium text-foreground">Tickets</p>
+                <p className="mt-0.5 text-[14px] leading-relaxed text-muted-foreground">
+                  Who picked it up, what was done, what is left.
+                </p>
+              </li>
+              <li className="border-t border-border pt-4">
+                <p className="text-[15px] font-medium text-foreground">Projects</p>
+                <p className="mt-0.5 text-[14px] leading-relaxed text-muted-foreground">
+                  Installs and migrations, with the dates that actually held.
+                </p>
+              </li>
+              <li className="border-t border-border pt-4">
+                <p className="text-[15px] font-medium text-foreground">Billing</p>
+                <p className="mt-0.5 text-[14px] leading-relaxed text-muted-foreground">
+                  Invoices and service history in one place.
+                </p>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
-        <div className="container-padding relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold font-display text-white mb-6">
-            Ready to Transform Your IT Operations?
-          </h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-            Schedule a consultation with our team to discuss how Blue Mogul can help optimize your technology infrastructure.
-          </p>
-          <a href="https://docs.bluemogul.us/apps/calendar/appointment/Hb9HwMeRzEgj" target="_blank" rel="noopener noreferrer">
-            <Button size="lg" className="h-14 px-8 bg-white text-primary hover:bg-blue-50 font-bold text-lg shadow-xl">
-              Schedule Consultation
-            </Button>
-          </a>
+      {/* Close — blue action band, as on the live site */}
+      <section className="bg-primary text-primary-foreground">
+        <div className="container-padding flex flex-col gap-6 py-12 lg:flex-row lg:items-end lg:justify-between lg:py-14">
+          <div>
+            <h2 className="max-w-[24ch] text-[1.6rem] font-semibold leading-[1.2] tracking-[-0.025em] sm:text-[1.9rem]">
+              Start with a free assessment
+            </h2>
+            <p className="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-white/85">
+              We look at what you have, tell you what we would change, and what we would leave
+              alone. No obligation, and no sales theatre.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link
+              href="/contact"
+              className="rounded-md bg-white px-6 py-3.5 text-[15px] font-medium text-primary transition-colors hover:bg-white/90"
+            >
+              Book an assessment
+            </Link>
+            <a
+              href="tel:+13463095514"
+              className="tabular text-[15px] font-medium text-primary-foreground"
+            >
+              Or call 346.309.5514
+            </a>
+          </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }
