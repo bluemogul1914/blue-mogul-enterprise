@@ -19,6 +19,11 @@ export function useCreateMessage() {
           const error = await res.json();
           throw new Error(error.message || "Validation failed");
         }
+        if (res.status === 429) {
+          // Say what actually happened. "Failed to send" for a throttle sends
+          // people to the phone for a problem that fixes itself in minutes.
+          throw new Error("Too many requests just now — please try again in a few minutes, or call 346.309.5514.");
+        }
         throw new Error("Failed to send message");
       }
 
