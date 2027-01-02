@@ -83,6 +83,20 @@ export async function registerRoutes(
     if (!post) {
       return res.status(404).json({ message: "Blog post not found" });
     }
+    // An unpublished post is a draft. Listing filtered them out but this route
+    // served them to anyone who knew or guessed the slug, so drafts were
+    // readable on the public site. Owners can still preview with the token.
+    if (!post.published) {
+      const expected = process.env.BLOG_ADMIN_TOKEN;
+      const provided = req.header("x-blog-token") ?? "";
+      const allowed =
+        Boolean(expected) &&
+        provided.length === expected!.length &&
+        timingSafeEqual(Buffer.from(provided), Buffer.from(expected!));
+      if (!allowed) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+    }
     res.json(post);
   });
 
