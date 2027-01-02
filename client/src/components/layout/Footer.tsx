@@ -31,6 +31,38 @@ const columns = [
 ];
 
 export function Footer() {
+  const renderColumn = (column: (typeof columns)[number]) => (
+    <nav key={column.title} aria-label={column.title}>
+      <h2 className="text-[13px] font-medium text-[hsl(var(--navy-foreground))]">
+        {column.title}
+      </h2>
+      <ul className="mt-2 space-y-0">
+        {column.links.map((link) => (
+          <li key={link.name}>
+            <Link
+              href={link.href}
+              className="inline-flex min-h-11 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+            >
+              {link.name}
+            </Link>
+          </li>
+        ))}
+        {column.title === "Company" && (
+          <li>
+            <a
+              href="https://go.mypartner.io/business-financing/?ref=0014x000018k8VEAAY"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
+            >
+              Financing
+            </a>
+          </li>
+        )}
+      </ul>
+    </nav>
+  );
+
   return (
     <footer className="bg-[hsl(var(--navy))] text-[hsl(var(--navy-foreground))]">
       <div className="container-padding py-10 lg:py-12">
@@ -91,39 +123,15 @@ export function Footer() {
           </div>
 
           {/* Two-up on a phone so 17 links at 44px do not stack into a 750px
-              column; md:contents puts them back as direct grid children. */}
+              column. Services sits in the left column; Company and Legal stack
+              in the right one, so the short Legal list does not open a new row
+              on the left. md:contents puts them back as direct grid children. */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:contents">
-          {columns.map((column) => (
-            <nav key={column.title} aria-label={column.title}>
-              <h2 className="text-[13px] font-medium text-[hsl(var(--navy-foreground))]">
-                {column.title}
-              </h2>
-              <ul className="mt-2 space-y-0">
-                {column.links.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="inline-flex min-h-11 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-                {column.title === "Company" && (
-                  <li>
-                    <a
-                      href="https://go.mypartner.io/business-financing/?ref=0014x000018k8VEAAY"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center text-[14px] text-[hsl(var(--navy-muted))] transition-colors hover:text-[hsl(var(--link-on-dark))]"
-                    >
-                      Financing
-                    </a>
-                  </li>
-                )}
-              </ul>
-            </nav>
-          ))}
+            {renderColumn(columns[0])}
+            <div className="space-y-6 md:contents">
+              {renderColumn(columns[1])}
+              {renderColumn(columns[2])}
+            </div>
           </div>
         </div>
 
